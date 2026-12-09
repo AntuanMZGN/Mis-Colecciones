@@ -137,6 +137,161 @@
   .t-cristal .expo-plate{background:linear-gradient(#e5c36a,#b8932a);color:#3a2410;padding:3px 14px;border-radius:3px;font-family:var(--font-title);font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.3);}
   .expo-plate{font-size:.82rem;}
   @media(max-width:520px){.expo-case{padding:12px 10px 16px}.expo-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.t-vino .expo-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px;padding:5px}.t-vino .ex-fig{height:118px}.t-vino .ex-fig img{max-height:114px}.ex-fig{height:108px}.ex-fig img{max-height:104px}}
+
+  /* ===== Álbumes (cromos, euros, conmemorativas, monedas del mundo) ===== */
+  .alb{--hue:210;margin:4px 0 18px;}
+  .alb-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px;}
+  .alb-top .alb-stat{font-size:.82rem;color:var(--muted);margin-right:auto;}
+  .alb-top select,.alb-top input{font:inherit;font-size:.82rem;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);max-width:200px;}
+  .alb-top button{font:inherit;font-size:.8rem;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);cursor:pointer;}
+  .alb-book{display:flex;gap:0;border-radius:12px;padding:10px;position:relative;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);touch-action:pan-y;}
+  .alb-page{flex:1 1 0;min-width:0;min-height:430px;position:relative;padding:14px 14px 28px;display:flex;flex-direction:column;}
+  .alb-page.l{border-radius:8px 0 0 8px;box-shadow:inset -14px 0 18px -12px rgba(0,0,0,.45);}
+  .alb-page.r{border-radius:0 8px 8px 0;box-shadow:inset 14px 0 18px -12px rgba(0,0,0,.45);}
+  .alb-page.solo{border-radius:8px;box-shadow:none;}
+  .alb-page.blank{opacity:.55;}
+  .alb-ph{display:flex;align-items:baseline;gap:8px;justify-content:space-between;padding-bottom:8px;margin-bottom:12px;border-bottom:2px solid var(--line);}
+  .alb-ph b{font-family:var(--font-title);font-size:1.12rem;letter-spacing:.01em;}
+  .alb-ph span{font-size:.74rem;opacity:.75;}
+  .alb-pn{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:.7rem;opacity:.6;}
+  .alb-cover{margin:auto;text-align:center;padding:20px;}
+  .alb-cover h2{font-family:var(--font-title);font-size:1.7rem;margin:0 0 6px;}
+  .alb-cover .big{font-size:2.6rem;font-weight:700;line-height:1;margin:14px 0 2px;}
+  .alb-cover .bar{height:10px;border-radius:99px;background:rgba(0,0,0,.25);overflow:hidden;max-width:260px;margin:10px auto;}
+  .alb-cover .bar i{display:block;height:100%;background:var(--acc);}
+  .alb-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:.84rem;color:var(--muted);}
+  .alb-nav button{font:inherit;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 18px;cursor:pointer;}
+  .alb-nav button:disabled{opacity:.35;cursor:default;}
+  /* huecos de cromo */
+  .alb-grid{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));align-content:start;}
+  .alb-slot{position:relative;border-radius:6px;cursor:pointer;min-width:0;}
+  .alb-slot.cr{aspect-ratio:3/4;display:flex;flex-direction:column;overflow:hidden;}
+  .alb-slot.cr .s-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;}
+  .alb-slot.cr .s-img img{width:100%;height:100%;object-fit:cover;}
+  .alb-slot.cr .ph{font-family:var(--font-title);font-weight:700;font-size:1.5rem;}
+  .alb-slot.cr .s-cap{font-size:.62rem;line-height:1.15;padding:3px 4px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  .alb-slot.cr.own{background:linear-gradient(145deg,hsl(var(--hue) 55% 45%),hsl(calc(var(--hue) + 30) 60% 32%));color:#fff;box-shadow:0 3px 6px rgba(0,0,0,.35);}
+  .alb-slot.cr.own .s-img{background:rgba(255,255,255,.08);}
+  .alb-slot.cr.hole{border:2px dashed var(--hole-b);background:var(--hole);color:var(--hole-t);box-shadow:inset 0 3px 8px rgba(0,0,0,.3);}
+  .alb-slot .chk{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;font-size:.8rem;line-height:1;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;}
+  .alb-slot.own .chk{background:#2e7a1f;color:#fff;}
+  .alb-slot.hole .chk{background:rgba(255,255,255,.22);color:rgba(255,255,255,.7);}
+  .alb-slot .rep{position:absolute;top:3px;left:3px;background:#d98a57;color:#fff;font-size:.6rem;font-weight:700;border-radius:8px;padding:1px 5px;z-index:2;}
+  /* monedas */
+  .alb-coins{display:flex;flex-direction:column;gap:12px;}
+  .alb-crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .alb-crow>.lbl{width:34px;font-size:.78rem;font-weight:700;color:var(--lbl);text-align:right;}
+  .alb-cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;justify-items:center;align-items:end;}
+  .coinw{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative;max-width:100%;}
+  .coin{width:var(--d,60px);height:var(--d,60px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--d,60px)*.3);position:relative;overflow:hidden;font-family:var(--font-title);}
+  .coin img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .coin .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .coin.own{box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -4px 6px rgba(0,0,0,.25);color:rgba(60,30,0,.75);text-shadow:0 1px 0 rgba(255,255,255,.5);}
+  .coin.cu{background:radial-gradient(circle at 35% 30%,#f2b48c,#c77a4a 55%,#8f4e2a);}
+  .coin.au{background:radial-gradient(circle at 35% 30%,#f9e9a0,#d9b84f 55%,#a07f26);}
+  .coin.b1{background:radial-gradient(circle,#e8ebef 0 52%,#d9b650 54% 100%);}
+  .coin.b2{background:radial-gradient(circle,#e3c360 0 52%,#dde1e6 54% 100%);}
+  .coin.mu{background:radial-gradient(circle at 35% 30%,#e9edf1,#aab1ba 60%,#7b838d);}
+  .coin.hueco{background:radial-gradient(circle at 50% 35%,rgba(0,0,0,.6),rgba(0,0,0,.22));box-shadow:inset 0 4px 10px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14);color:rgba(255,255,255,.3);}
+  .coinw .cap{font-size:.62rem;line-height:1.15;text-align:center;color:var(--lbl);max-width:96px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+  .coinw .chk{top:-4px;right:-4px;width:20px;height:20px;font-size:.7rem;}
+  .alb-sec{margin-bottom:12px;}
+  .alb-sec h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.06em;color:var(--lbl);border-bottom:1px solid var(--line);padding-bottom:3px;}
+  .alb-wrow{display:flex;flex-wrap:wrap;gap:12px 10px;}
+  /* temas */
+  .a-cromos .alb-book{background:#3b3328;} .a-cromos .alb-page{background:linear-gradient(180deg,#fbf6ea,#efe5cf);color:#2a2418;--line:hsl(var(--hue) 50% 45%);--acc:hsl(var(--hue) 55% 45%);--hole:rgba(60,45,20,.12);--hole-b:rgba(60,45,20,.38);--hole-t:rgba(60,45,20,.55);}
+  .a-cromos .alb-ph b{color:hsl(var(--hue) 55% 30%);}
+  .a-cofrade .alb-book{background:#1d0b2a;} .a-cofrade .alb-page{background:radial-gradient(ellipse at 50% 0%,#5a2a78,#341548 70%);color:#f1dfa4;--line:#d8b13a;--acc:#d8b13a;--hole:rgba(0,0,0,.28);--hole-b:rgba(216,177,58,.6);--hole-t:rgba(241,223,164,.6);box-shadow:inset 0 0 0 3px #d8b13a55;}
+  .a-cofrade .alb-slot.cr.own{background:linear-gradient(145deg,#8a5aa8,#4b2366);}
+  .a-cofrade .alb-ph b{color:#f1dfa4;}
+  .a-euro .alb-book{background:#0e1d38;} .a-euro .alb-page{background:linear-gradient(180deg,#1d3f73,#14305c);color:#e8eefb;--line:#9ab3df;--lbl:#bcd0f2;--acc:#e3c360;}
+  .a-conm .alb-book{background:#2a0c14;} .a-conm .alb-page{background:linear-gradient(180deg,#6a1f33,#4b1423);color:#fbe8d0;--line:#e0b97a;--lbl:#f0d4a8;--acc:#e3c360;}
+  .a-mundo .alb-book{background:#4a3a24;} .a-mundo .alb-page{background:linear-gradient(180deg,#f3e8cf,#e6d5b0);color:#3a2c14;--line:#a2845a;--lbl:#6b5231;--acc:#a2845a;}
+  .a-mundo .coin.own{color:#3a2c14;}
+  .a-conm .alb-page,.a-euro .alb-page{min-height:340px;}
+  .a-conm .coinw .cap{font-size:.8rem;max-width:210px;-webkit-line-clamp:3;}
+  .a-mundo .coin .ph{font-size:.85em;}
+
+  /* ===== Rediseño: hojas de euros / conmemorativas ===== */
+  .a-euro .alb-book,.a-conm .alb-book{background:transparent;box-shadow:none;padding:0;gap:14px;}
+  .a-euro .alb-page,.a-conm .alb-page{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;}
+  .a-euro .alb-cover,.a-conm .alb-cover{background:linear-gradient(180deg,#14305c,#0b1a35);color:#e8eefb;border:2px solid #d9b13f;border-radius:26px;--acc:#e3c360;padding:40px 24px;width:100%;box-sizing:border-box;}
+  .eu-card{container-type:inline-size;position:relative;width:100%;aspect-ratio:2/3.05;border-radius:5cqw;color:#f3ead3;overflow:hidden;
+    background:radial-gradient(ellipse 90% 40% at 50% 0%,#1d3a6b 0%,rgba(29,58,107,0) 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px),linear-gradient(180deg,#14285a,#0c1a3b 60%,#0a1630);
+    box-shadow:0 14px 28px -12px rgba(0,0,0,.6),inset 0 0 0 .5cqw #d8b13a,inset 0 0 0 1.6cqw #0a1630,inset 0 0 0 1.9cqw rgba(216,177,58,.55);display:flex;flex-direction:column;align-items:center;padding:6cqw 7cqw 5cqw;}
+  .eu-top{position:relative;width:50cqw;height:21cqw;flex:none;}
+  .eu-top svg{position:absolute;left:0;top:-2cqw;width:100%;height:100%;overflow:visible;}
+  .eu-flag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:20cqw;height:13.5cqw;border-radius:2cqw;border:.8cqw solid #d8b13a;background:#0a1630;overflow:hidden;box-shadow:0 1cqw 2cqw rgba(0,0,0,.5);}
+  .eu-flag img{width:100%;height:100%;object-fit:cover;display:block;}
+  .eu-name{font-family:var(--font-title);font-weight:700;font-size:11.5cqw;letter-spacing:.02em;text-transform:uppercase;margin:3cqw 0 0;line-height:1;text-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.55);text-align:center;color:#f4ecd6;}
+  .eu-name.long{font-size:8.2cqw;}
+  .eu-year{display:flex;align-items:center;gap:2cqw;width:100%;margin:2.5cqw 0 4cqw;}
+  .eu-year i{flex:1;height:.35cqw;background:linear-gradient(90deg,rgba(216,177,58,0),#d8b13a);}
+  .eu-year i:last-child{background:linear-gradient(270deg,rgba(216,177,58,0),#d8b13a);}
+  .eu-year span{border:.7cqw solid #d8b13a;border-radius:99cqw;padding:.6cqw 6cqw;font-family:var(--font-title);font-size:7.8cqw;font-weight:700;color:#e5c35a;letter-spacing:.06em;background:rgba(0,0,0,.25);}
+  .eu-coins{flex:1;width:100%;display:flex;flex-direction:column;justify-content:space-around;align-items:center;min-height:0;}
+  .eu-row{display:flex;justify-content:center;align-items:flex-end;gap:5cqw;width:100%;}
+  .eu-slot{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;position:relative;cursor:pointer;}
+  .eu-coin{width:var(--d);height:var(--d);border-radius:50%;padding:1.1cqw;background:linear-gradient(145deg,#f4de8a,#b88d27 55%,#e6c35a);box-shadow:0 1.2cqw 2.4cqw rgba(0,0,0,.55);position:relative;}
+  .eu-face{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-weight:800;font-size:calc(var(--d)*.27);position:relative;overflow:hidden;color:rgba(70,40,0,.75);text-shadow:0 .2cqw 0 rgba(255,255,255,.45);}
+  .eu-face img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .eu-face .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .eu-face.hueco{background:radial-gradient(circle at 50% 30%,#10224a,#07122a);box-shadow:inset 0 1cqw 2cqw rgba(0,0,0,.85);color:rgba(216,177,58,.35);text-shadow:none;}
+  .eu-coin.vacio{background:linear-gradient(145deg,rgba(216,177,58,.55),rgba(150,115,30,.45));box-shadow:none;}
+  .eu-pill{font-size:3.5cqw;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e5c35a;background:#0b1a3d;border:.5cqw solid #b8932a;border-radius:99cqw;padding:.7cqw 4cqw;white-space:nowrap;box-shadow:0 .5cqw 1cqw rgba(0,0,0,.4);max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+  .eu-pill.wrap{white-space:normal;text-align:center;border-radius:3cqw;line-height:1.2;padding:1.2cqw 3.5cqw;text-transform:none;letter-spacing:.01em;font-size:3.3cqw;}
+  .eu-cap{font-size:3cqw;color:#bcd0f2;font-weight:700;}
+  .eu-slot .chk{position:absolute;top:-1.2cqw;right:-1.2cqw;width:5.4cqw;height:5.4cqw;border:0;border-radius:50%;font-size:3cqw;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;}
+  .eu-slot.own .chk{background:#2e7a1f;color:#fff;box-shadow:0 0 0 .5cqw #d8b13a;}
+  .eu-slot.hole .chk{background:rgba(255,255,255,.2);color:#e5c35a;}
+  .eu-slot .rep{position:absolute;top:-1cqw;left:-1cqw;background:#d98a57;color:#fff;font-size:2.8cqw;font-weight:700;border-radius:3cqw;padding:.2cqw 1.2cqw;z-index:3;}
+  .eu-mrow{display:flex;align-items:center;gap:3cqw;width:100%;}
+  .eu-mrow .eu-pill{flex:none;width:19cqw;text-align:center;padding:.7cqw 1cqw;}
+  .eu-mrow .eu-cc{display:flex;flex-wrap:wrap;gap:2cqw 2.2cqw;align-items:flex-end;flex:1;}
+  .eu-group{width:100%;display:flex;flex-direction:column;align-items:center;gap:2cqw;}
+  .eu-gcoins{display:flex;flex-wrap:wrap;justify-content:center;gap:3cqw 4cqw;}
+  .eu-foot{margin-top:3cqw;width:100%;display:flex;align-items:center;gap:3cqw;border:.6cqw solid #b8932a;border-radius:99cqw;padding:2cqw 4cqw;background:rgba(0,0,0,.3);font-size:3.9cqw;}
+  .eu-foot svg{width:7cqw;height:7cqw;flex:none;}
+  .eu-foot .sep{width:.3cqw;height:6cqw;background:rgba(216,177,58,.5);}
+  .eu-foot span{flex:1;color:#f1e6c7;}
+  .eu-foot b{width:7.5cqw;height:7.5cqw;border-radius:50%;background:#14501b;border:.6cqw solid #d8b13a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:4.2cqw;flex:none;}
+  .eu-foot b.no{background:#0a1630;color:#d8b13a;opacity:.7;}
+  /* ===== Cromos: estilo álbum (hojas con huecos) y carpeta de fundas ===== */
+  .a-cromos.sp .alb-book,.a-cofrade.sp .alb-book{background:#10204a;}
+  .sp .alb-page{background:#e9ecf3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 2l26 15v30L28 62 2 47V17z' fill='none' stroke='%23c9cfde' stroke-width='1.2'/%3E%3Cpath d='M28 62l26 15v30M28 62L2 77v30' fill='none' stroke='%23c9cfde' stroke-width='1.2'/%3E%3C/svg%3E");color:#14214d;--line:#d92b3a;}
+  .sp .alb-ph{display:block;border-bottom:0;margin-bottom:14px;padding:0;}
+  .sp .alb-ph .tag{display:inline-block;background:#d92b3a;color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:2px 12px;border-radius:99px 99px 99px 0;margin-bottom:4px;}
+  .sp .alb-ph b{display:block;font-family:Impact,'Arial Black',sans-serif;font-weight:400;font-size:1.9rem;line-height:1;letter-spacing:.01em;text-transform:uppercase;color:#1b2a5c;}
+  .sp .alb-ph span.cnt{display:inline-block;margin-top:4px;font-size:.74rem;font-weight:700;color:#4c5a85;opacity:1;}
+  .sp .alb-slot.cr{aspect-ratio:3/4;border-radius:10px;box-shadow:none;border:0;overflow:hidden;}
+  .sp .alb-slot.cr.hole{background:linear-gradient(180deg,#fff,#f1f3f8);color:#a9b1c6;box-shadow:0 2px 6px rgba(20,33,77,.12),inset 0 0 0 5px #fff,inset 0 0 0 6.5px #dfe3ee;}
+  .sp .alb-slot.cr.hole .ph{font-family:Impact,'Arial Black',sans-serif;font-weight:400;font-size:1.9rem;color:#cfd5e4;}
+  .sp .alb-slot.cr.hole .s-cap{color:#9aa3bb;}
+  .sp .alb-slot.cr.own{box-shadow:0 5px 10px rgba(20,33,77,.3);}
+  .sp .alb-slot.hole .chk{background:#d92b3a;color:#fff;}
+  .sp .alb-pn{color:#4c5a85;}
+  .carp .alb-book{background:linear-gradient(145deg,#1a1d28,#0d0f16);padding:12px 14px;}
+  .carp .alb-page{background:linear-gradient(180deg,#232838,#171b27);color:#e8e6df;padding:12px 14px 26px;--line:rgba(255,255,255,.18);}
+  .carp .alb-page.l{border-radius:8px 0 0 8px;box-shadow:inset -16px 0 18px -14px rgba(0,0,0,.7);}
+  .carp .alb-page.r{border-radius:0 8px 8px 0;box-shadow:inset 16px 0 18px -14px rgba(0,0,0,.7);}
+  .carp .alb-ph{border-bottom:1px solid rgba(255,255,255,.18);}
+  .carp .alb-ph b{color:#f3d98a;display:flex;align-items:center;gap:8px;}
+  .carp .alb-ph b em{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:hsl(var(--fh,210) 55% 42%);color:#fff;font-style:normal;font-size:.8rem;font-family:sans-serif;box-shadow:0 0 0 2px rgba(255,255,255,.35);}
+  .carp .alb-grid{gap:9px;}
+  .carp .alb-slot.cr{aspect-ratio:5/7;border-radius:5px;position:relative;overflow:hidden;box-shadow:none;}
+  .carp .alb-slot.cr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.28);border-radius:5px;}
+  .carp .alb-slot.cr.hole{background:rgba(255,255,255,.045);color:rgba(255,255,255,.4);border:1px dashed rgba(255,255,255,.25);box-shadow:none;}
+  .carp .alb-slot.cr.hole .ph{font-size:1.6rem;opacity:.7;}
+  .carp .alb-slot.cr.own{background:linear-gradient(160deg,hsl(var(--fh,210) 50% 38%),hsl(calc(var(--fh,210) + 25) 55% 22%));color:#fff;box-shadow:0 4px 8px rgba(0,0,0,.45);}
+  .carp .alb-slot.cr.own .ph{font-size:.85rem;opacity:.9;position:absolute;top:5px;left:7px;}
+  .carp .alb-slot .rz{position:absolute;bottom:20px;right:5px;font-size:.58rem;font-weight:800;padding:1px 6px;border-radius:99px;background:#fff;color:#222;z-index:1;}
+  .carp .alb-slot .rz.Bronce{background:#c88a58;color:#fff}.carp .alb-slot .rz.Plata{background:#cfd5dc}.carp .alb-slot .rz.Oro{background:#e6c34a}
+  .carp .alb-slot.cr .s-cap{background:rgba(0,0,0,.45);color:#fff;font-size:.64rem;}
+  .carp .alb-slot.cr.hole .s-cap{background:none;color:rgba(255,255,255,.4);}
+  .carp .alb-pn{color:rgba(255,255,255,.55);}
+  .carp .rings{position:absolute;left:-4px;top:12%;bottom:12%;width:10px;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;}
+  .carp .rings i{display:block;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8ecf2,#7f8793);box-shadow:0 1px 2px rgba(0,0,0,.6);}
+  @media(max-width:859px){.alb-page{min-height:360px;padding:10px 10px 26px}.alb-grid{gap:7px}.alb-book{padding:6px}}
   .tablebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--border);border-top:3px solid var(--blue);border-radius:16px;padding:8px 10px;margin-bottom:8px;}
   .tablebar .searchbar{flex:1 1 150px;min-width:120px;max-width:240px;padding:7px 10px;font-size:.82rem;}
   .tablebar #detail-filters{display:contents;}
@@ -532,8 +687,20 @@
         <option value="cristal">Cristal · vitrina de nogal con baldas de vidrio</option>
         <option value="metal">Cajas metálicas · estantería industrial</option>
         <option value="vino">Vino · botellero de bodega</option>
+        <option value="album-cromos">Álbum de cromos (páginas con huecos)</option>
+        <option value="album-cofrade">Álbum de estampas cofrades</option>
+        <option value="album-euro">Álbum de euros (país y año, con huecos)</option>
+        <option value="album-conm">Álbum de conmemorativas (país y año, con huecos)</option>
+        <option value="album-mundo">Álbum de monedas del mundo (país, año y valor)</option>
       </select>
-      <p class="hint" style="margin:4px 0 0;">Al abrir la colección se ven expuestas las piezas que tienes. Puedes cambiar entre «Expositor» y «Lista» sobre la tabla.</p></div>
+      <p class="hint" style="margin:4px 0 0;">Al abrir la colección se ven expuestas las piezas que tienes. Puedes cambiar entre «Expositor/Álbum» y «Lista» sobre la tabla.</p>
+      <div id="set-album-wrap" style="display:none;margin-top:8px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:140px;"><label class="hint">Cromos por página (vacío = automático)</label><input id="set-album-pp" type="number" min="1" max="60" placeholder="12"></div>
+          <div style="flex:1;min-width:140px;"><label class="hint">Una página nueva por…</label><select id="set-album-grupo"></select></div>
+          <div style="flex:1;min-width:140px;"><label class="hint">Estilo de las páginas</label><select id="set-album-estilo"><option value="">Automático</option><option value="album">Álbum de cromos pegados</option><option value="carpeta">Carpeta de fundas (cartas)</option></select></div>
+        </div>
+      </div></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <div class="field" style="flex:1;min-width:160px;"><label>Categoría (opcional)</label><input id="nc-categoria" list="dl-categorias" placeholder="Ej. CROMOS"></div>
       <div class="field" style="flex:1;min-width:160px;"><label>Subcategoría (opcional)</label><input id="nc-subcategoria" list="dl-subcategorias" placeholder="Ej. Deportes (Ligas)"></div>
@@ -2665,11 +2832,13 @@ let vistaModo = 'expo', vistaCid = null;
 function actualizarVistaToggle(){
   const tg = document.getElementById('vista-toggle');
   if (vistaCid !== currentCollectionId) { vistaCid = currentCollectionId; vistaModo = 'expo'; }
-  const tema = vitrinaDe(currentCollectionMeta);
+  const tema = albumDe(currentCollectionMeta) || vitrinaDe(currentCollectionMeta);
   tg.style.display = tema ? '' : 'none';
+  tg.querySelector('[data-v=expo]').textContent = albumDe(currentCollectionMeta) ? '📖 Álbum' : '🏛️ Expositor';
+  document.querySelector('.tablebar').style.display = (albumDe(currentCollectionMeta) && vistaModo === 'expo') ? 'none' : '';
   tg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === vistaModo));
 }
-function usaExpositor(){ return !!vitrinaDe(currentCollectionMeta) && vistaModo === 'expo'; }
+function usaExpositor(){ return !!(albumDe(currentCollectionMeta) || vitrinaDe(currentCollectionMeta)) && vistaModo === 'expo'; }
 document.getElementById('vista-toggle').addEventListener('click', e => {
   const b = e.target.closest('button[data-v]'); if (!b) return;
   vistaModo = b.dataset.v; renderDetailBody();
@@ -2686,11 +2855,11 @@ async function cargarFotosExpo(ids, tok){
   const cid = currentCollectionId;
   if (expoCache.cid !== cid) expoCache = { cid, map: new Map() };
   const faltan = ids.filter(id => !expoCache.map.has(id));
-  const pintar = (id) => { const img = document.getElementById('exi-' + id); const d = expoCache.map.get(id); if (img && d) { img.src = d; img.style.display = ''; const ph = img.parentElement.querySelector('svg'); if (ph) ph.style.display = 'none'; } };
+  const pintar = (id) => { const img = document.getElementById('exi-' + id); const d = expoCache.map.get(id); if (img && d) { img.src = d; img.style.display = ''; const ph = img.parentElement.querySelector('svg,.ph'); if (ph) ph.style.display = 'none'; } };
   ids.forEach(pintar);
   if (!faltan.length) return;
   try {
-    if (faltan.length > 8) {
+    if (faltan.length > 40) {
       const snap = await getDocs(collection(db, photosPath(cid)));
       snap.docs.forEach(d => { if (!d.data().col) expoCache.map.set(d.id, d.data().data); });
     } else {
@@ -2701,6 +2870,7 @@ async function cargarFotosExpo(ids, tok){
   faltan.forEach(pintar);
 }
 function renderExpositor(body, items){
+  if (albumDe(currentCollectionMeta)) return renderAlbum(body);
   const tema = vitrinaDe(currentCollectionMeta), V = VITRINAS[tema];
   const libre = currentCollectionMeta.type === 'libre';
   const expuestas = items.filter(i => libre || i.tengo);
@@ -2740,6 +2910,257 @@ document.getElementById('detail-body').addEventListener('click', e => {
   else if (it.tieneFoto) viewPhoto(it.id);
   else openEditItem(it.id);
 });
+
+
+/* =========================================================================
+   ÁLBUMES: páginas con huecos (cromos, euros, conmemorativas) y monedas del mundo
+   ========================================================================= */
+const ALB_ISO = {'alemania':'DE','andorra':'AD','austria':'AT','bulgaria':'BG','belgica':'BE','chipre':'CY','ciudad del vaticano':'VA','vaticano':'VA','croacia':'HR','eslovaquia':'SK','eslovenia':'SI','espana':'ES','estonia':'EE','finlandia':'FI','francia':'FR','grecia':'GR','irlanda':'IE','italia':'IT','letonia':'LV','lituania':'LT','luxemburgo':'LU','malta':'MT','monaco':'MC','paises bajos':'NL','portugal':'PT','san marino':'SM'};
+function banderaDe(p){ const c = ALB_ISO[norm(p)]; return c ? String.fromCodePoint(...[...c].map(ch => 127397 + ch.charCodeAt(0))) : ''; }
+function albumDe(meta){
+  if (!meta) return '';
+  const v = meta.vitrina || '';
+  if (v.startsWith('album-')) return v.slice(6);
+  if (v) return '';
+  const t = norm([meta.name, meta.categoria, meta.subcategoria].filter(Boolean).join(' '));
+  if (/conmemor/.test(t)) return 'conm';
+  if (/moneda/.test(t) && /mundo/.test(t)) return 'mundo';
+  if (/euro/.test(t) && !/mundo/.test(t)) return 'euro';
+  if (/cofrad|estampa/.test(t)) return 'cofrade';
+  if (/cromo|album|panini/.test(t)) return 'cromos';
+  return '';
+}
+const campoKey = (meta, re) => ((meta.fields || []).find(f => re.test(norm(f.label))) || {}).key || null;
+const campoVal = (i, k) => k ? String(i.campos?.[k] ?? '').trim() : '';
+const cmpEs = (a, b) => String(a).localeCompare(String(b), 'es', { numeric: true, sensitivity: 'base' });
+const DEN_MM = { 1: 16.25, 2: 18.75, 5: 21.25, 10: 19.75, 20: 22.25, 50: 24.25, 100: 23.25, 200: 25.75 };
+function centsDe(txt){
+  const t = String(txt).toLowerCase().replace(',', '.'); const m = t.match(/(\d+(?:\.\d+)?)/); if (!m) return null; const n = parseFloat(m[1]);
+  if (/€|eur/.test(t)) return Math.round(n * 100);
+  if (/c\b|cent|ct/.test(t)) return Math.round(n);
+  return n <= 2 ? Math.round(n * 100) : Math.round(n);
+}
+function claseMoneda(c){ return c === 200 ? 'b2' : c === 100 ? 'b1' : c >= 10 ? 'au' : 'cu'; }
+function denLabel(c){ return c >= 100 ? (c / 100) + ' €' : c + ' c'; }
+
+function paginasAlbum(tipo, meta, huecos){
+  const items = currentItems.filter(i => huecos || meta.type === 'libre' || i.tengo);
+  const out = [];
+  if (tipo === 'euro' || tipo === 'conm') {
+    const kP = campoKey(meta, /^pais|^country|emisor/), kA = campoKey(meta, /^ano|^year|^anio/), kD = campoKey(meta, /denom|valor|moneda|nominal/), kC = campoKey(meta, /ceca|taller|marca/);
+    const g = new Map();
+    items.forEach(i => { const p = campoVal(i, kP) || 'Sin país', a = campoVal(i, kA) || '—'; const k = p + '||' + a; if (!g.has(k)) g.set(k, { pais: p, ano: a, items: [] }); g.get(k).items.push(i); });
+    [...g.values()].sort((x, y) => cmpEs(x.pais, y.pais) || cmpEs(x.ano, y.ano)).forEach(pg => {
+      pg.kC = kC; pg.kD = kD;
+      if (tipo === 'euro') {
+        const rows = new Map();
+        pg.items.forEach(i => { const c = centsDe(campoVal(i, kD) || i.nombre) ?? 0; if (!rows.has(c)) rows.set(c, []); rows.get(c).push(i); });
+        pg.rows = [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([c, its]) => ({ c, its }));
+      }
+      out.push({ tipo, ...pg });
+    });
+  } else if (tipo === 'mundo') {
+    const kP = campoKey(meta, /^pais|^country|emisor/), kA = campoKey(meta, /^ano|^year|^anio/), kD = campoKey(meta, /denom|valor|moneda|nominal|facial/);
+    const g = new Map();
+    items.forEach(i => { const p = campoVal(i, kP) || 'Sin país'; if (!g.has(p)) g.set(p, []); g.get(p).push(i); });
+    [...g.keys()].sort(cmpEs).forEach(p => {
+      const porAno = new Map();
+      g.get(p).forEach(i => { const a = campoVal(i, kA) || 'Sin año'; if (!porAno.has(a)) porAno.set(a, []); porAno.get(a).push(i); });
+      const secs = [...porAno.keys()].sort(cmpEs).map(a => ({ ano: a, its: porAno.get(a).sort((x, y) => (parseFloat(campoVal(x, kD).replace(',', '.')) || 0) - (parseFloat(campoVal(y, kD).replace(',', '.')) || 0) || cmpEs(campoVal(x, kD), campoVal(y, kD))) }));
+      let cur = [], n = 0; const trozos = [];
+      secs.forEach(sec => { if (n && n + sec.its.length > 18) { trozos.push(cur); cur = []; n = 0; } cur.push(sec); n += sec.its.length; });
+      if (cur.length) trozos.push(cur);
+      trozos.forEach((t, k) => out.push({ tipo, pais: p, secs: t, kD, parte: trozos.length > 1 ? `${k + 1}/${trozos.length}` : '' }));
+    });
+  } else { // cromos / cofrade
+    const PP = meta.albumPP || (tipo === 'cofrade' ? 8 : (tipo === 'cromos' && estiloCromos(meta) === 'carpeta') ? 9 : 12);
+    const carpeta = tipo === 'cromos' && estiloCromos(meta) === 'carpeta';
+    const kG0 = campoKey(meta, /^(equipo|seleccion|team|pagina|seccion|grupo|serie|club|liga|coleccion|categoria|faccion|faction|hermandad)\b/);
+    let kG = meta.albumGrupo === 'none' ? null : (meta.albumGrupo || (carpeta ? null : kG0));
+    const grupos = [];
+    if (kG) { const m = new Map(); items.forEach(i => { const v = campoVal(i, kG) || 'Otros'; if (!m.has(v)) { m.set(v, []); grupos.push(v); } m.get(v).push(i); }); grupos.forEach(v => chunk(v, m.get(v))); }
+    else chunk('', items);
+    function chunk(titulo, arr){
+      for (let k = 0; k < arr.length; k += PP) {
+        const sl = arr.slice(k, k + PP);
+        const t = titulo || `Cromos ${sl[0].codigo || (k + 1)} – ${sl[sl.length - 1].codigo || (k + sl.length)}`;
+        let sub = '';
+        if (!titulo && carpeta && kG0) { const fs = [...new Set(sl.map(i => campoVal(i, kG0)).filter(Boolean))]; if (fs.length) { sub = fs.length > 2 ? fs[0] + ' … ' + fs[fs.length - 1] : fs.join(' · '); } }
+        out.push({ tipo, titulo: sub || t, parte: arr.length > PP && titulo ? `${Math.floor(k / PP) + 1}/${Math.ceil(arr.length / PP)}` : '', items: sl, PP, kF: kG0 });
+      }
+    }
+  }
+  return out;
+}
+let albState = { cid: null, p: 0, huecos: null, hueco: {} };
+function estiloCromos(meta){
+  if (meta.albumEstilo) return meta.albumEstilo;
+  return /fantasy|rider|carta|card|pokemon|magic|yu-?gi|adrenalyn|trading|force attax/.test(norm([meta.name, meta.subcategoria].filter(Boolean).join(' '))) ? 'carpeta' : 'album';
+}
+const hueNombre = n => [...String(n)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+const tituloPag = pg => pg.cover ? 'Portada' : pg.tipo === 'cromos' || pg.tipo === 'cofrade' ? pg.titulo + (pg.parte ? ' (' + pg.parte + ')' : '') : pg.pais + (pg.ano ? ' · ' + pg.ano : '') + (pg.parte ? ' (' + pg.parte + ')' : '');
+function slotCromo(i, huecos){
+  const own = !!(i.tengo || currentCollectionMeta.type === 'libre');
+  const nombre = i.nombre || '';
+  return `<div class="alb-slot cr ${own ? 'own' : 'hole'}" data-id="${i.id}" title="${escapeHtml((i.codigo || '') + ' ' + nombre)}">
+    ${currentCollectionMeta.type === 'checklist' ? `<button type="button" class="chk" data-act="tengo">${own ? '✓' : '+'}</button>` : ''}${i.repetido ? '<span class="rep">R</span>' : ''}
+    <div class="s-img">${own && i.tieneFoto ? `<img id="exi-${i.id}" alt="" style="display:none;">` : ''}<span class="ph">${escapeHtml(i.codigo || '')}</span></div>
+    <div class="s-cap">${escapeHtml(nombre || i.codigo || '')}</div></div>`;
+}
+function monedaHtml(i, c, cap, d, huecos){
+  const own = !!(i.tengo || currentCollectionMeta.type === 'libre');
+  const cl = own ? 'own ' + (c ? claseMoneda(c) : 'mu') : 'hueco';
+  return `<div class="coinw alb-slot ${own ? 'own' : 'hole'}" data-id="${i.id}" title="${escapeHtml((i.codigo || '') + ' ' + (i.nombre || ''))}">
+    ${currentCollectionMeta.type === 'checklist' ? `<button type="button" class="chk" data-act="tengo">${own ? '✓' : '+'}</button>` : ''}
+    <div class="coin ${cl}" style="--d:${d}px">${own && i.tieneFoto ? `<img id="exi-${i.id}" alt="" style="display:none;">` : ''}<span class="ph">${escapeHtml(c ? denLabel(c).replace(' ', '') : '')}</span></div>
+    ${cap ? `<div class="cap">${escapeHtml(cap)}</div>` : ''}</div>`;
+}
+const EU_ISO = ALB_ISO;
+function estrellasSvg(){
+  let o = ''; const n = 11;
+  for (let k = 0; k < n; k++) {
+    const ang = (200 + k * (140 / (n - 1))) * Math.PI / 180, cx = 100 + 78 * Math.cos(ang), cy = 96 + 78 * Math.sin(ang);
+    const pts = []; for (let j = 0; j < 10; j++) { const rr = j % 2 ? 4.2 : 9.5, aa = -Math.PI / 2 + j * Math.PI / 5; pts.push((cx + rr * Math.cos(aa)).toFixed(1) + ',' + (cy + rr * Math.sin(aa)).toFixed(1)); }
+    o += `<polygon points="${pts.join(' ')}" fill="#e5c35a" opacity="${k === 0 || k === n - 1 ? .5 : 1}"/>`;
+  }
+  return `<svg viewBox="0 0 200 100" aria-hidden="true">${o}</svg>`;
+}
+function banderaImg(p){
+  const cc = EU_ISO[norm(p)]; if (!cc) return '<div style="width:100%;height:100%;background:#1d3a6b"></div>';
+  return `<img src="https://flagcdn.com/${cc.toLowerCase()}.svg" alt="" onerror="this.style.display='none'">`;
+}
+const EU_EN = {alemania:'Germany',andorra:'Andorra',austria:'Austria',belgica:'Belgium',bulgaria:'Bulgaria',chipre:'Cyprus',croacia:'Croatia',eslovaquia:'Slovakia',eslovenia:'Slovenia',espana:'Spain',estonia:'Estonia',finlandia:'Finland',francia:'France',grecia:'Greece',irlanda:'Ireland',italia:'Italy',letonia:'Latvia',lituania:'Lithuania',luxemburgo:'Luxembourg',malta:'Malta',monaco:'Monaco','paises bajos':'Netherlands',holanda:'Netherlands',portugal:'Portugal','san marino':'San Marino',vaticano:'Vatican City','ciudad del vaticano':'Vatican City'};
+/* Foto de la moneda desde eurocollection.co.uk (se carga en el navegador; si falla, queda la moneda dorada) */
+function euWebUrl(i, c, cc){
+  const m = currentCollectionMeta; if (!m || !c) return '';
+  const kP = campoKey(m, /^pais|^country|emisor/), kA = campoKey(m, /^ano|^year|^anio/);
+  const pais = EU_EN[norm(campoVal(i, kP) || '')], ano = String(campoVal(i, kA) || '').match(/\d{4}/);
+  if (!pais || !ano) return '';
+  const den = c === 200 ? (cc ? 'E2 CC ' + cc : 'E2') : c === 100 ? 'E1' : c + 'c';
+  return 'https://www.eurocollection.co.uk/Euros/' + pais + '/' + encodeURIComponent(pais + ' ' + ano[0] + ' ' + den + '.JPG').replace(/%2F/g, '/');
+}
+function euSlot(i, c, d, pill, cap, cc){
+  const own = !!(i.tengo || currentCollectionMeta.type === 'libre');
+  const cl = own ? 'own ' + (c ? claseMoneda(c) : 'au') : 'hueco';
+  return `<div class="eu-slot alb-slot ${own ? 'own' : 'hole'}" data-id="${i.id}" title="${escapeHtml((i.codigo || '') + ' ' + (i.nombre || ''))}">
+    ${currentCollectionMeta.type === 'checklist' ? `<button type="button" class="chk" data-act="tengo">${own ? '✓' : '+'}</button>` : ''}${i.repetido ? '<span class="rep">R</span>' : ''}
+    <div class="eu-coin" style="--d:${d}"><div class="eu-face ${cl}">${own && i.tieneFoto ? `<img id="exi-${i.id}" alt="" style="display:none;">` : ''}${own && !i.tieneFoto && euWebUrl(i, c, cc) ? `<img alt="" src="${euWebUrl(i, c, cc)}" loading="lazy" referrerpolicy="no-referrer" onload="var p=this.parentElement.querySelector('.ph');if(p)p.style.display='none'" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('/Euros/','/Euros/Thumbs/')}else{this.style.display='none'}">` : ''}<span class="ph">${c ? denLabel(c).replace(' ', '') : ''}</span></div></div>
+    ${pill ? `<div class="eu-pill">${escapeHtml(pill)}</div>` : ''}${cap ? `<div class="eu-cap">${escapeHtml(cap)}</div>` : ''}</div>`;
+}
+const EU_NOMBRE = { 1: '1 CENT', 2: '2 CENT', 5: '5 CENT', 10: '10 CENT', 20: '20 CENT', 50: '50 CENT', 100: '1 EURO', 200: '2 EURO' };
+function euFoot(tg, tot){
+  return `<div class="eu-foot"><svg viewBox="0 0 24 24" fill="none" stroke="#e5c35a" stroke-width="1.6"><ellipse cx="9" cy="7" rx="6" ry="2.4"/><path d="M3 7v4c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V7M3 11v4c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4v-4"/><ellipse cx="16" cy="15" rx="5" ry="2"/><path d="M11 15v3c0 1.1 2.2 2 5 2s5-.9 5-2v-3"/></svg><i class="sep"></i><span>Colección: ${tg} / ${tot} monedas</span><b class="${tg === tot && tot ? '' : 'no'}">${tg === tot && tot ? '✓' : '·'}</b></div>`;
+}
+function euCabecera(pais, ano){
+  const long = String(pais).length > 11;
+  return `<div class="eu-top">${estrellasSvg()}<div class="eu-flag">${banderaImg(pais)}</div></div><h3 class="eu-name ${long ? 'long' : ''}">${escapeHtml(pais)}</h3><div class="eu-year"><i></i><span>${escapeHtml(ano)}</span><i></i></div>`;
+}
+function paginaHtml(pg, lado, nPag, total, meta){
+  const cls = `alb-page ${lado}`;
+  if (!pg) return `<div class="${cls} blank"></div>`;
+  if (pg.cover) {
+    const tg = currentItems.filter(i => i.tengo || meta.type === 'libre').length, tot = currentItems.length, pc = tot ? Math.round(tg * 100 / tot) : 0;
+    return `<div class="${cls}"><div class="alb-cover"><div style="font-size:2.4rem">${{cromos:'📖',cofrade:'⚜️',euro:'💶',conm:'🏅',mundo:'🌍'}[albState.tipo] || '📖'}</div><h2>${escapeHtml(meta.name)}</h2>
+      <div class="big">${tg}<span style="font-size:1.1rem;opacity:.7"> / ${tot}</span></div><div>${meta.type === 'libre' ? 'piezas en el álbum' : 'piezas conseguidas · ' + pc + '%'}</div>
+      <div class="bar"><i style="width:${pc}%"></i></div><div style="font-size:.78rem;opacity:.7">Pasa la página con las flechas o deslizando</div></div></div>`;
+  }
+  let head = '', cuerpo = '';
+  const all = pg.items || [];
+  const own = n => n.filter(i => i.tengo || meta.type === 'libre').length;
+  if (pg.tipo === 'euro') {
+    const items = pg.rows.flatMap(r => r.its), tg = own(items);
+    const byC = new Map(pg.rows.map(r => [r.c, r.its]));
+    const simple = pg.rows.length === 8 && pg.rows.every(r => r.its.length === 1) && [200, 100, 50, 20, 10, 5, 2, 1].every(c => byC.has(c));
+    let coins;
+    const mm = c => DEN_MM[c] || 22;
+    if (simple) {
+      const row = cs => `<div class="eu-row">${cs.map(c => euSlot(byC.get(c)[0], c, (mm(c) * 0.9).toFixed(1) + 'cqw', EU_NOMBRE[c], campoVal(byC.get(c)[0], pg.kC).replace(/\s*\(.*\)/, ''))).join('')}</div>`;
+      coins = row([200, 100]) + row([50, 20, 10]) + row([5, 2, 1]);
+    } else {
+      coins = pg.rows.map(r => { const n = r.its.length, d = Math.min(mm(r.c) * 0.55, 62 / n); return `<div class="eu-mrow"><div class="eu-pill">${EU_NOMBRE[r.c] || escapeHtml(denLabel(r.c))}</div><div class="eu-cc">${r.its.map(i => euSlot(i, r.c, d.toFixed(1) + 'cqw', '', campoVal(i, pg.kC).replace(/\s*\(.*\)/, ''))).join('')}</div></div>`; }).join('');
+    }
+    return `<div class="${cls}"><div class="eu-card">${euCabecera(pg.pais, pg.ano)}<div class="eu-coins">${coins}</div>${euFoot(tg, items.length)}</div></div>`;
+  } else if (pg.tipo === 'conm') {
+    const grupos = new Map(); pg.items.forEach(i => { const k = i.nombre || '—'; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(i); });
+    const nTot = pg.items.length, ng = grupos.size;
+    const dBase = ng === 1 ? 36 : ng === 2 ? 30 : 26;
+    const g = [...grupos.entries()].map(([nom, its], gi) => { const d = Math.min(dBase, 74 / Math.min(Math.max(its.length, 1), 3) - 4); return `<div class="eu-group"><div class="eu-gcoins">${its.map(i => euSlot(i, 200, d.toFixed(1) + 'cqw', '', its.length > 1 ? campoVal(i, pg.kC).replace(/\s*\(.*\)/, '') : '', gi + 1)).join('')}</div><div class="eu-pill wrap">${escapeHtml(nom)}</div></div>`; }).join('');
+    return `<div class="${cls}"><div class="eu-card">${euCabecera(pg.pais, pg.ano)}<div class="eu-coins" style="justify-content:space-evenly">${g}</div>${euFoot(own(pg.items), nTot)}</div></div>`;
+  } else if (pg.tipo === 'mundo') {
+    const n = pg.secs.flatMap(x => x.its).length;
+    head = `<b>${escapeHtml(pg.pais)}${pg.parte ? ' <small>(' + pg.parte + ')</small>' : ''}</b><span>${n} monedas</span>`;
+    cuerpo = pg.secs.map(sec => `<div class="alb-sec"><h4>${escapeHtml(sec.ano)}</h4><div class="alb-wrow">${sec.its.map(i => { const v = campoVal(i, pg.kD) || i.nombre || ''; return monedaHtml(i, null, v, 58, false).replace(/<span class="ph">[^<]*<\/span>/, `<span class="ph">${escapeHtml((String(v).match(/[\d.,]+/) || [String(v).replace(/\s+/g, '').slice(0, 4)])[0])}</span>`); }).join('')}</div></div>`).join('');
+  } else {
+    const carp = pg.tipo === 'cromos' && estiloCromos(meta) === 'carpeta';
+    const cols = carp ? 3 : (pg.PP <= 4 ? 2 : pg.PP <= 9 ? 3 : pg.PP <= 15 ? 4 : pg.PP <= 25 ? 5 : 6);
+    const kT = campoKey(meta, /rareza/), fh = hueNombre(pg.titulo);
+    const slot = i => { const o = slotCromo(i); if (!carp) return o; const rz = kT ? campoVal(i, kT) : ''; return rz ? o.replace('<div class="s-img">', `<span class="rz ${escapeHtml(rz)}">${escapeHtml(rz)}</span><div class="s-img">`) : o; };
+    if (carp) {
+      head = `<b><em>${escapeHtml(String(pg.titulo).trim().charAt(0).toUpperCase())}</em>${escapeHtml(pg.titulo)}</b><span class="cnt">${pg.parte ? pg.parte + ' · ' : ''}${own(all)}/${all.length}</span>`;
+      return `<div class="${cls}" style="--fh:${fh}"><div class="rings"><i></i><i></i><i></i></div><div class="alb-ph">${head}</div><div class="alb-grid" style="--cols:${cols}">${all.map(slot).join('')}</div><div class="alb-pn">— ${nPag} —</div></div>`;
+    }
+    head = `<span class="tag">${pg.tipo === 'cofrade' ? 'Estampas' : 'Cromos'}</span><b>${escapeHtml(pg.titulo)}</b><span class="cnt">${pg.parte ? 'Página ' + pg.parte + ' · ' : ''}${own(all)} de ${all.length}</span>`;
+    return `<div class="${cls}"><div class="alb-ph">${head}</div><div class="alb-grid" style="--cols:${cols}">${all.map(slot).join('')}</div><div class="alb-pn">— ${nPag} —</div></div>`;
+  }
+  return `<div class="${cls}"><div class="alb-ph">${head}</div>${cuerpo}<div class="alb-pn">— ${nPag} —</div></div>`;
+}
+function renderAlbum(body){
+  const meta = currentCollectionMeta, tipo = albumDe(meta);
+  if (albState.cid !== currentCollectionId) albState = { cid: currentCollectionId, p: 0, huecos: null };
+  albState.tipo = tipo;
+  const huecosDef = tipo !== 'mundo';
+  const huecos = albState.huecos ?? huecosDef;
+  const pgs = [{ cover: true }, ...paginasAlbum(tipo, meta, huecos)];
+  const doble = window.innerWidth >= 860;
+  const max = pgs.length - 1;
+  albState.p = Math.max(0, Math.min(albState.p, max));
+  if (doble) albState.p -= albState.p % 2;
+  const L = pgs[albState.p], R = doble ? pgs[albState.p + 1] : null;
+  albState.pgs = pgs; albState.doble = doble;
+  const tg = currentItems.filter(i => i.tengo || meta.type === 'libre').length;
+  const opts = pgs.map((pg, k) => `<option value="${k}" ${k === albState.p || (doble && k === albState.p + 1) ? 'selected' : ''}>${k ? k + '. ' : ''}${escapeHtml(tituloPag(pg))}</option>`).join('');
+  body.innerHTML = `
+    <div class="alb a-${tipo} ${tipo === 'cromos' || tipo === 'cofrade' ? (tipo === 'cromos' && estiloCromos(meta) === 'carpeta' ? 'carp' : 'sp') : ''}" style="--hue:${hueNombre(meta.name)}">
+      <div class="alb-top"><span class="alb-stat">${meta.type === 'libre' ? currentItems.length + ' piezas' : tg + ' de ' + currentItems.length + ' conseguidas'} · ${pgs.length - 1} páginas</span>
+        <input id="alb-q" placeholder="Buscar y saltar…" type="search"><select id="alb-jump">${opts}</select>
+        ${meta.type === 'checklist' ? `<button type="button" id="alb-huecos">${huecos ? 'Ocultar huecos' : 'Mostrar huecos'}</button>` : ''}</div>
+      <div class="alb-book">${paginaHtml(L, doble ? 'l' : 'solo', albState.p, max, meta)}${doble ? paginaHtml(R, 'r', albState.p + 1, max, meta) : ''}</div>
+      <div class="alb-nav"><button type="button" data-dir="-1" ${albState.p === 0 ? 'disabled' : ''}>◀ Anterior</button>
+        <span>${doble && R ? `Páginas ${albState.p}–${albState.p + 1}` : `Página ${albState.p}`} de ${max}</span>
+        <button type="button" data-dir="1" ${albState.p + (doble ? 2 : 1) > max ? 'disabled' : ''}>Siguiente ▶</button></div>
+    </div>`;
+  const vis = [...document.querySelectorAll('#detail-body [id^="exi-"]')].map(e => e.id.slice(4));
+  if (vis.length) cargarFotosExpo(vis, expoToken);
+}
+function albIr(n){ albState.p = n; renderDetailBody(); }
+function albPaso(d){ albIr(albState.p + d * (albState.doble ? 2 : 1)); }
+document.getElementById('detail-body').addEventListener('click', e => {
+  const alb = e.target.closest('.alb'); if (!alb) return;
+  const nav = e.target.closest('.alb-nav [data-dir]'); if (nav) { albPaso(+nav.dataset.dir); return; }
+  if (e.target.closest('#alb-huecos')) { albState.huecos = !(albState.huecos ?? (albState.tipo !== 'mundo')); albState.p = Math.min(albState.p, 1); renderDetailBody(); return; }
+  const slot = e.target.closest('.alb-slot'); if (!slot) { if (e.target.closest('.alb-cover')) albPaso(1); return; }
+  const it = currentItems.find(i => i.id === slot.dataset.id); if (!it) return;
+  if (e.target.closest('.chk')) { toggleTengo(it.id, !it.tengo); return; }
+  if (currentCollectionMeta.type === 'libre') openFichaDetail(it.id);
+  else if (it.tieneFoto && it.tengo) viewPhoto(it.id);
+  else openEditItem(it.id);
+});
+document.getElementById('detail-body').addEventListener('change', e => { if (e.target.id === 'alb-jump') albIr(+e.target.value); });
+document.getElementById('detail-body').addEventListener('keydown', e => {
+  if (e.target.id !== 'alb-q' || e.key !== 'Enter') return;
+  const q = norm(e.target.value); if (!q) return;
+  const k = albState.pgs.findIndex(pg => !pg.cover && (pg.items || pg.rows?.flatMap(r => r.its) || pg.secs?.flatMap(x => x.its) || []).some(i => norm([i.codigo, i.nombre, ...Object.values(i.campos || {})].join(' ')).includes(q)) || (!pg.cover && norm(tituloPag(pg)).includes(q)));
+  if (k > 0) albIr(k); else showToast('No he encontrado «' + e.target.value + '» en el álbum');
+});
+document.addEventListener('keydown', e => {
+  if (!document.querySelector('#detail-body .alb') || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
+  if (e.key === 'ArrowRight') albPaso(1); else if (e.key === 'ArrowLeft') albPaso(-1);
+});
+{ let tx = null; const db_ = document.getElementById('detail-body');
+  db_.addEventListener('touchstart', e => { tx = e.target.closest('.alb-book') ? e.touches[0].clientX : null; }, { passive: true });
+  db_.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 60) albPaso(dx < 0 ? 1 : -1); }, { passive: true }); }
+let albResizeT, albDoble = window.innerWidth >= 860;
+window.addEventListener('resize', () => { clearTimeout(albResizeT); albResizeT = setTimeout(() => { const d = window.innerWidth >= 860; if (d !== albDoble) { albDoble = d; if (document.querySelector('#detail-body .alb')) renderDetailBody(); } }, 200); });
 
 /* pre-cargar miniaturas visibles en tarjetas libres */
 const thumbObserver = new MutationObserver(() => {
@@ -3231,6 +3652,11 @@ document.getElementById('btn-collection-settings').onclick = () => {
   $('set-categoria').value = currentCollectionMeta.categoria || '';
   $('set-subcategoria').value = currentCollectionMeta.subcategoria || '';
   $('set-vitrina').value = currentCollectionMeta.vitrina || '';
+  { const al = albumDe(currentCollectionMeta); $('set-album-wrap').style.display = (al === 'cromos' || al === 'cofrade') ? '' : 'none';
+    $('set-album-pp').value = currentCollectionMeta.albumPP || '';
+    $('set-album-grupo').innerHTML = '<option value="">Automático</option><option value="none">Ninguna (solo por número)</option>' + (currentCollectionMeta.fields || []).map(f => `<option value="${escapeHtml(f.key)}">${escapeHtml(f.label)}</option>`).join('');
+    $('set-album-grupo').value = currentCollectionMeta.albumGrupo || '';
+    $('set-album-estilo').value = currentCollectionMeta.albumEstilo || ''; }
   const varias = currentCollectionMeta._group && currentCollectionMeta._group.length > 1;
   $('set-copia-wrap').style.display = varias ? '' : 'none';
   $('set-copia-label').value = currentCollectionMeta.copiaEtiqueta || '';
@@ -3238,13 +3664,13 @@ document.getElementById('btn-collection-settings').onclick = () => {
   openModal('modal-settings');
 };
 async function saveCollectionSettings(){
-  const before = { name: currentCollectionMeta.name, icon: currentCollectionMeta.icon || '', valorFijo: currentCollectionMeta.valorFijo ?? null, categoria: currentCollectionMeta.categoria || '', subcategoria: currentCollectionMeta.subcategoria || '', vitrina: currentCollectionMeta.vitrina || '' };
+  const before = { name: currentCollectionMeta.name, icon: currentCollectionMeta.icon || '', valorFijo: currentCollectionMeta.valorFijo ?? null, categoria: currentCollectionMeta.categoria || '', subcategoria: currentCollectionMeta.subcategoria || '', vitrina: currentCollectionMeta.vitrina || '', albumPP: currentCollectionMeta.albumPP || null, albumGrupo: currentCollectionMeta.albumGrupo || '', albumEstilo: currentCollectionMeta.albumEstilo || '' };
   const vfRaw = ($('set-valor-fijo').value || '').trim();
   const vf = vfRaw ? parseValorNumerico(vfRaw) : null;
   const cid = currentCollectionId;
   // "Automático" (vacío) conserva el emoji antiguo si lo había.
   const iconNuevo = $('set-icon').value || iconPlain(currentCollectionMeta.icon);
-  await updateDoc(doc(db, colPath(), cid), { name: $('set-name').value, icon: iconNuevo, valorFijo: vf, categoria: $('set-categoria').value.trim(), subcategoria: $('set-subcategoria').value.trim(), vitrina: $('set-vitrina').value });
+  await updateDoc(doc(db, colPath(), cid), { name: $('set-name').value, icon: iconNuevo, valorFijo: vf, categoria: $('set-categoria').value.trim(), subcategoria: $('set-subcategoria').value.trim(), vitrina: $('set-vitrina').value, albumPP: parseInt($('set-album-pp').value, 10) || null, albumGrupo: $('set-album-grupo').value || '', albumEstilo: $('set-album-estilo').value || '' });
   if ($('set-copia-wrap').style.display !== 'none') await updateDoc(doc(db, colPath(), cid), { copiaEtiqueta: $('set-copia-label').value.trim() });
   closeModal('modal-settings');
   showToast('Colección actualizada', async () => { await updateDoc(doc(db, colPath(), cid), before); });
@@ -3294,7 +3720,7 @@ async function crearCopia(){
     const ref = await addDoc(collection(db, colPath()), {
       name: nombre.trim(), icon: meta.icon || '', type: meta.type || 'checklist', categoria: meta.categoria || '', subcategoria: meta.subcategoria || '',
       fields: (meta.fields || []).map(f => ({ ...f })), ...(meta.valorFijo ? { valorFijo: meta.valorFijo } : {}),
-      descripcion: meta.descripcion || '', vitrina: meta.vitrina || '', grupoId: principal.id, copiaN: siguiente, stats: { total: items.length, tengo: 0 }, createdAt: serverTimestamp()
+      descripcion: meta.descripcion || '', vitrina: meta.vitrina || '', albumPP: meta.albumPP || null, albumGrupo: meta.albumGrupo || '', albumEstilo: meta.albumEstilo || '', grupoId: principal.id, copiaN: siguiente, stats: { total: items.length, tengo: 0 }, createdAt: serverTimestamp()
     });
     const ops = items.map((it, n) => ['set', doc(collection(db, itemsPath(ref.id))), { codigo: it.codigo, nombre: it.nombre || '', campos: { ...(it.campos || {}) }, tengo: false, repetido: false, notas: '', tieneFoto: false, orden: typeof it.orden === 'number' ? it.orden : n + 1, createdAt: serverTimestamp() }]);
     await commitOps(ops, 'Creando la copia...');
