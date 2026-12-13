@@ -3749,13 +3749,21 @@ async function crearCopia(){
   try {
     progress('Creando la copia...', 0, 1);
     const esLista = meta.type !== 'libre';
-    const items = esLista ? currentItems.slice().sort((a, b) => (a.orden || 0) - (b.orden || 0)) : [];
+    const items = esLista ? currentItems.slice().sort((a, b) => natural(String(a.codigo || a.nombre || ''), String(b.codigo || b.nombre || '')) || ((a.orden || 0) - (b.orden || 0))) : [];
+    const fotosOrig = new Map();
+    if (esLista) { try { (await getDocs(collection(db, photosPath(src)))).forEach(d => { const v = d.data(); if (v && v.data) fotosOrig.set(d.id, v.data); }); } catch (e) {} }
     const ref = await addDoc(collection(db, colPath()), {
       name: nombre.trim(), icon: meta.icon || '', type: meta.type || 'checklist', categoria: meta.categoria || '', subcategoria: meta.subcategoria || '',
       fields: (meta.fields || []).map(f => ({ ...f })), ...(meta.valorFijo ? { valorFijo: meta.valorFijo } : {}),
       descripcion: meta.descripcion || '', vitrina: meta.vitrina || '', albumPP: meta.albumPP || null, albumGrupo: meta.albumGrupo || '', albumEstilo: meta.albumEstilo || '', grupoId: principal.id, copiaN: siguiente, stats: { total: items.length, tengo: 0 }, createdAt: serverTimestamp()
     });
-    const ops = items.map((it, n) => ['set', doc(collection(db, itemsPath(ref.id))), { codigo: it.codigo, nombre: it.nombre || '', campos: { ...(it.campos || {}) }, tengo: false, repetido: false, notas: '', tieneFoto: false, orden: typeof it.orden === 'number' ? it.orden : n + 1, createdAt: serverTimestamp() }]);
+    const ops = [];
+    items.forEach((it, n) => {
+      const nref = doc(collection(db, itemsPath(ref.id)));
+      const foto = fotosOrig.get(it.id);
+      ops.push(['set', nref, { codigo: it.codigo, nombre: it.nombre || '', campos: { ...(it.campos || {}) }, tengo: false, repetido: false, notas: '', tieneFoto: !!foto, orden: n + 1, createdAt: serverTimestamp() }]);
+      if (foto) ops.push(['set', doc(db, photosPath(ref.id), nref.id), { data: foto, updatedAt: serverTimestamp() }]);
+    });
     await commitOps(ops, 'Creando la copia...');
     endProgress();
     showToast(esLista ? `Copia creada con ${items.length} elementos sin marcar` : 'Copia creada (vacía, con las mismas columnas)');
