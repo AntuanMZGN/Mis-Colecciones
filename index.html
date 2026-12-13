@@ -927,6 +927,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
     <div id="item-form-extra"></div>
     <div class="field"><label>📷 Foto (opcional)</label><input type="file" accept="image/*" id="item-foto-input"><div id="item-foto-preview" style="margin-top:8px;"></div></div>
     <div style="margin-top:16px;text-align:right;">
+      <button class="btn danger" id="item-del-btn" style="float:left;display:none;" onclick="deleteItemFromModal()">🗑 Eliminar</button>
       <button class="btn" id="item-undo-btn" disabled title="Deshacer el último cambio en este formulario">↩️ Deshacer</button>
       <button class="btn primary" onclick="saveItemFromModal()">Guardar</button>
     </div>
@@ -1611,6 +1612,7 @@ document.getElementById('photos-bulk-input').onchange = async (e) => {
   if (!ok) { showToast(ya ? 'Todas las figuras que coinciden ya tenían foto' : 'Ninguna foto coincide con los códigos de esta colección'); return; }
   try { progress('Subiendo fotos...', 0, ops.length); await commitOps(ops, 'Subiendo fotos...'); }
   finally { endProgress(); }
+  expoCache = { cid: null, map: new Map() }; try { renderDetailBody(); } catch (e) {}
   closeModal('modal-settings');
   showToast(`Fotos añadidas: ${ok}` + (ya ? ` · ya tenían foto: ${ya}` : '') + (sin ? ` · sin figura en la colección: ${sin}` : ''));
 };
@@ -2369,6 +2371,7 @@ function openEditItem(itemId){
   preview.dataset.eliminar = '';
   if (item?.tieneFoto) loadPhotoIntoPreview(itemId, preview);
   if (itemFormUndo) itemFormUndo.reset();
+  document.getElementById('item-del-btn').style.display = itemId ? '' : 'none';
   openModal('modal-item');
 }
 window.openEditItem = openEditItem;
@@ -2431,9 +2434,11 @@ async function saveItemFromModal(){
   if (fotoInput.dataset.resized) {
     await setDoc(doc(db, photosPath(currentCollectionId), editingItemId), { data: fotoInput.dataset.resized, updatedAt: serverTimestamp() });
     await updateDoc(doc(db, itemsPath(currentCollectionId), editingItemId), { tieneFoto: true });
+    expoCache.map.delete(editingItemId); try { renderDetailBody(); } catch (e) {}
   } else if (fotoPreview.dataset.eliminar === '1') {
     await deleteDoc(doc(db, photosPath(currentCollectionId), editingItemId));
     await updateDoc(doc(db, itemsPath(currentCollectionId), editingItemId), { tieneFoto: false });
+    expoCache.map.delete(editingItemId); try { renderDetailBody(); } catch (e) {}
   }
 
   closeModal('modal-item');
@@ -2460,12 +2465,27 @@ async function deleteItem(itemId){
   const item = currentItems.find(i => i.id === itemId);
   await deleteDoc(doc(db, itemsPath(currentCollectionId), itemId));
   if (item?.tieneFoto) await deleteDoc(doc(db, photosPath(currentCollectionId), itemId)).catch(()=>{});
+  expoCache.map.delete(itemId);
   const dec = { 'stats.total': increment(-1) };
   if (item?.tengo) dec['stats.tengo'] = increment(-1);
   await updateDoc(doc(db, colPath(), currentCollectionId), dec);
   showToast('Elemento eliminado');
 }
 window.deleteItem = deleteItem;
+async function deleteItemFromModal(){
+  const id = editingItemId; if (!id) return;
+  if (!confirm('¿Eliminar este elemento de la colección? No se puede deshacer.')) return;
+  closeModal('modal-item');
+  const item = currentItems.find(i => i.id === id);
+  await deleteDoc(doc(db, itemsPath(currentCollectionId), id));
+  if (item?.tieneFoto) await deleteDoc(doc(db, photosPath(currentCollectionId), id)).catch(()=>{});
+  expoCache.map.delete(id);
+  const dec = { 'stats.total': increment(-1) };
+  if (item?.tengo) dec['stats.tengo'] = increment(-1);
+  await updateDoc(doc(db, colPath(), currentCollectionId), dec).catch(()=>{});
+  showToast('Elemento eliminado');
+}
+window.deleteItemFromModal = deleteItemFromModal;
 
 /* =========================================================================
    FOTOS
