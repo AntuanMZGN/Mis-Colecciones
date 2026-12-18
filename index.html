@@ -2982,19 +2982,22 @@ function naveFilas(n){
   return filas;
 }
 const NAVE_MAX = 20;
-function naveNum(i){
-  const v = [i.codigo, ...Object.values(i.campos || {})].map(x => String(x ?? '').trim()).find(x => /^\d+$/.test(x));
-  return v === undefined ? null : parseInt(v, 10);
-}
+function naveNum(i){ return null; }
 function renderNave(body, items){
   const tok = ++expoToken;
-  const orden = items.slice().sort((a, b) => { const x = naveNum(a), y = naveNum(b); return (x ?? 1e9) - (y ?? 1e9) || cmpEs(a.codigo || a.nombre || '', b.codigo || b.nombre || ''); });
-  const dentro = orden.length > NAVE_MAX ? orden.filter((i, k) => { const n = naveNum(i); return n !== null ? n <= NAVE_MAX : k < NAVE_MAX; }) : orden;
-  const fuera = orden.filter(i => !dentro.includes(i));
+  // Mismo orden que la lista (el del archivo importado); las piezas añadidas a mano, sin orden, van al final.
+  const orden = items.slice().sort((a, b) => {
+    const x = typeof a.orden === 'number' ? a.orden : null, y = typeof b.orden === 'number' ? b.orden : null;
+    if (x !== null && y !== null) return x - y;
+    if (x !== null) return -1; if (y !== null) return 1;
+    return cmpEs(a.codigo || a.nombre || '', b.codigo || b.nombre || '') || String(a.createdAt?.seconds ?? 0).localeCompare(String(b.createdAt?.seconds ?? 0), 'es', { numeric: true });
+  });
+  const dentro = orden.slice(0, NAVE_MAX);
+  const fuera = orden.slice(NAVE_MAX);
   const tengo = orden.filter(i => i.tengo).length;
   const celda = i => `
       <button type="button" class="ex-it nv-it${i.tengo ? '' : ' nv-off'}" data-id="${i.id}" title="${escapeHtml(expoNombre(i))}">
-        <div class="nv-slot"><span class="nv-num">${escapeHtml(String(naveNum(i) ?? i.codigo ?? ''))}</span>${i.tieneFoto ? `<img id="exi-${i.id}" alt="" style="display:none;">` : ''}</div>
+        <div class="nv-slot"><span class="nv-num">${escapeHtml(String(i.codigo ?? ''))}</span>${i.tieneFoto ? `<img id="exi-${i.id}" alt="" style="display:none;">` : ''}</div>
         <div class="nv-name">${escapeHtml(expoNombre(i))}</div>
       </button>`;
   let k = 0;
