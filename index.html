@@ -102,6 +102,9 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   .nv-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;}
   .nv-num{position:absolute;top:2px;left:4px;font-size:.62rem;color:#9fb6d8;z-index:2;}
   .nv-off .nv-slot{opacity:.4;}
+  .nave-fuera-t{margin:16px 4px 8px;font-size:.9rem;font-weight:600;}
+  .nave-fuera{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;padding:12px;border-radius:12px;background:linear-gradient(145deg,#2a2d35,#14161c);}
+  .nave-fuera .nv-it{width:auto;flex:none;}
   .nv-name{font-size:.55rem;line-height:1.1;color:#cfd8e6;margin-top:3px;text-align:center;word-break:break-word;}
   @media(max-width:520px){.nv-name{display:none}.nv-num{font-size:.5rem}.nave-disc{padding:4%}}
   .expo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));align-items:end;position:relative;}
@@ -1637,10 +1640,12 @@ document.getElementById('photos-bulk-input').onchange = async (e) => {
       else { fotos[f.name.replace(/\.[^.]+$/, '').trim()] = await resizeImage(f, 600, 0.7); }
     }
   } catch (err) { showToast('No he podido leer el archivo de fotos'); return; }
-  const codesOf = i => [i.codigo, ...Object.values(i.campos || {})].map(v => String(v ?? '').trim()).filter(Boolean);
+  const nk = v => String(v ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').replace(/^0+(?=\d)/, '');
+  const fotosN = {}; Object.keys(fotos).forEach(k => { fotosN[nk(k)] = k; });
+  const codesOf = i => [i.codigo, i.nombre, ...Object.values(i.campos || {})].map(v => String(v ?? '').trim()).filter(Boolean);
   const ops = []; let ok = 0, ya = 0; const usados = new Set();
   currentItems.forEach(i => {
-    const c = codesOf(i).find(c => fotos[c]); if (!c) return;
+    const c0 = codesOf(i).map(nk).find(c => fotosN[c]); const c = c0 && fotosN[c0]; if (!c) return;
     usados.add(c);
     if (i.tieneFoto) { ya++; return; }
     ops.push(['set', doc(db, photosPath(currentCollectionId), i.id), { data: fotos[c], updatedAt: serverTimestamp() }]);
@@ -1648,7 +1653,7 @@ document.getElementById('photos-bulk-input').onchange = async (e) => {
     ok++;
   });
   const sin = Object.keys(fotos).filter(c => !usados.has(c)).length;
-  if (!ok) { showToast(ya ? 'Todas las figuras que coinciden ya tenían foto' : 'Ninguna foto coincide con los códigos de esta colección'); return; }
+  if (!ok) { showToast(ya ? 'Todas las figuras que coinciden ya tenían foto' : 'Ninguna foto coincide. Ejemplo de la colección: «' + (currentItems[0] ? codesOf(currentItems[0]).slice(0, 3).join(' / ') : '—') + '» · del archivo: «' + Object.keys(fotos).slice(0, 2).join(' / ') + '»'); return; }
   try { progress('Subiendo fotos...', 0, ops.length); await commitOps(ops, 'Subiendo fotos...'); }
   finally { endProgress(); }
   expoCache = { cid: null, map: new Map() }; try { renderDetailBody(); } catch (e) {}
@@ -2976,23 +2981,29 @@ function naveFilas(n){
   for (let i = 0; i < k; i++) { const t = Math.ceil(r / (k - i)); filas.push(t); r -= t; }
   return filas;
 }
+const NAVE_MAX = 20;
+function naveNum(i){
+  const v = [i.codigo, ...Object.values(i.campos || {})].map(x => String(x ?? '').trim()).find(x => /^\d+$/.test(x));
+  return v === undefined ? null : parseInt(v, 10);
+}
 function renderNave(body, items){
   const tok = ++expoToken;
-  const orden = items.slice().sort((a, b) => cmpEs(a.codigo || '', b.codigo || ''));
+  const orden = items.slice().sort((a, b) => { const x = naveNum(a), y = naveNum(b); return (x ?? 1e9) - (y ?? 1e9) || cmpEs(a.codigo || a.nombre || '', b.codigo || b.nombre || ''); });
+  const dentro = orden.length > NAVE_MAX ? orden.filter((i, k) => { const n = naveNum(i); return n !== null ? n <= NAVE_MAX : k < NAVE_MAX; }) : orden;
+  const fuera = orden.filter(i => !dentro.includes(i));
   const tengo = orden.filter(i => i.tengo).length;
-  let k = 0;
-  const filas = naveFilas(orden.length).map(n => {
-    const celdas = orden.slice(k, k + n).map(i => `
+  const celda = i => `
       <button type="button" class="ex-it nv-it${i.tengo ? '' : ' nv-off'}" data-id="${i.id}" title="${escapeHtml(expoNombre(i))}">
-        <div class="nv-slot"><span class="nv-num">${escapeHtml(String(i.codigo || ''))}</span>${i.tieneFoto ? `<img id="exi-${i.id}" alt="" style="display:none;">` : ''}</div>
+        <div class="nv-slot"><span class="nv-num">${escapeHtml(String(naveNum(i) ?? i.codigo ?? ''))}</span>${i.tieneFoto ? `<img id="exi-${i.id}" alt="" style="display:none;">` : ''}</div>
         <div class="nv-name">${escapeHtml(expoNombre(i))}</div>
-      </button>`).join('');
-    k += n; return `<div class="nv-row">${celdas}</div>`;
-  }).join('');
+      </button>`;
+  let k = 0;
+  const filas = naveFilas(dentro.length).map(n => { const c = dentro.slice(k, k + n).map(celda).join(''); k += n; return `<div class="nv-row">${c}</div>`; }).join('');
   body.innerHTML = `
     <div class="nave">
       <div class="nave-top"><span class="expo-plate">${escapeHtml(currentCollectionMeta.name || 'Mi nave')}</span><span>${tengo} de ${orden.length} · toca una figura para verla</span></div>
       <div class="nave-disc"><div class="nave-rows">${filas}</div></div>
+      ${fuera.length ? `<div class="nave-fuera-t">Fuera de la nave (${fuera.length})</div><div class="nave-fuera">${fuera.map(celda).join('')}</div>` : ''}
     </div>`;
   cargarFotosExpo(orden.filter(i => i.tieneFoto && i.tengo).map(i => i.id), tok);
 }
