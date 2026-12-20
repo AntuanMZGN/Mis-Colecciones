@@ -629,7 +629,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   <header class="top">
     <div>
       <h1><span class="brand"><span class="ico-tile sm" style="--ib:#E7E1F8;--if:#4B34A6;" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="7" width="15" height="19" rx="2.5" transform="rotate(-9 13.5 16.5)"/><rect x="11" y="6" width="15" height="20" rx="2.5" fill="currentColor" fill-opacity="0.16"/><path d="M18.5 11.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg></span>Mis Colecciones</span></h1>
-      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 20-dic-2026 13:45</span></div>
+      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 20-dic-2026 21:25</span></div>
     </div>
     <div class="userbox">
       <button class="btn small" type="button" onclick="openModal('modal-manual')">📖 Manual</button>
@@ -3198,6 +3198,8 @@ function paginasAlbum(tipo, meta, huecos){
     const nums = new Set(por.keys());
     if (!hayFiltro) (meta.paginasAlbum || []).forEach(n => nums.add(n));
     if (!nums.size) return out;
+    nums.delete(0); por.delete(0);
+    if (!nums.size) return out;
     const ord = [...nums].sort((a, b) => a - b);
     const n0 = ord[0], n1 = ord[ord.length - 1];
     // sin filtros se ve el libro entero (hojas sueltas incluidas); con filtros, solo las páginas con resultados
@@ -3258,7 +3260,7 @@ function estiloCromos(meta){
   return /fantasy|rider|\blol\b|surprise|carta|card|pokemon|magic|yu-?gi|adrenalyn|trading|force attax/.test(norm([meta.name, meta.subcategoria].filter(Boolean).join(' '))) ? 'carpeta' : 'album';
 }
 const hueNombre = n => [...String(n)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
-const tituloPag = pg => pg.cover ? 'Portada' : pg.tipo === 'paginas' ? 'Página ' + pg.n + (pg.sec ? ' · ' + pg.sec : '') : pg.tipo === 'cromos' || pg.tipo === 'cofrade' ? pg.titulo + (pg.parte ? ' (' + pg.parte + ')' : '') : pg.pais + (pg.ano ? ' · ' + pg.ano : '') + (pg.parte ? ' (' + pg.parte + ')' : '');
+const tituloPag = pg => pg.cover ? 'Portada' : pg.tipo === 'paginas' ? (pg.relleno ? 'Guarda' : pg.n === 0 ? 'Portada del libro' : 'Página ' + pg.n + (pg.sec ? ' · ' + pg.sec : '')) : pg.tipo === 'cromos' || pg.tipo === 'cofrade' ? pg.titulo + (pg.parte ? ' (' + pg.parte + ')' : '') : pg.pais + (pg.ano ? ' · ' + pg.ano : '') + (pg.parte ? ' (' + pg.parte + ')' : '');
 function slotCromo(i, huecos){
   const own = !!(i.tengo || currentCollectionMeta.type === 'libre');
   const nombre = i.nombre || '';
@@ -3318,6 +3320,9 @@ function euCabecera(pais, ano){
 function paginaHtml(pg, lado, nPag, total, meta){
   const cls = `alb-page ${lado}`;
   if (!pg) return `<div class="${cls} blank"></div>`;
+  if (pg.cover && pg.tipoAlb === 'paginas' && (meta.paginasAlbum || []).includes(0)) {
+    return `<div class="${cls} pgf-page"><div class="pgf"><img data-pg="0" alt="Portada" style="display:none"><div class="pgf-ph" data-phpg="0">Portada<br><small>cargando…</small></div></div></div>`;
+  }
   if (pg.cover) {
     const tg = currentItems.filter(i => i.tengo || meta.type === 'libre').length, tot = currentItems.length, pc = tot ? Math.round(tg * 100 / tot) : 0;
     return `<div class="${cls}"><div class="alb-cover"><div style="font-size:2.4rem">${{cromos:'📖',cofrade:'⚜️',euro:'💶',conm:'🏅',mundo:'🌍',paginas:'📜'}[albState.tipo] || '📖'}</div><h2>${escapeHtml(meta.name)}</h2>
@@ -3383,7 +3388,7 @@ function renderAlbum(body){
   albState.tipo = tipo;
   const huecosDef = tipo !== 'mundo';
   const huecos = albState.huecos ?? huecosDef;
-  const pgs = [{ cover: true }, ...paginasAlbum(tipo, meta, huecos)];
+  const pgs = [{ cover: true, tipoAlb: tipo }, ...paginasAlbum(tipo, meta, huecos)];
   const doble = window.innerWidth >= 860;
   const max = pgs.length - 1;
   albState.p = Math.max(0, Math.min(albState.p, max));
