@@ -190,6 +190,38 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   .alb-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:.84rem;color:var(--muted);}
   .alb-nav button{font:inherit;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 18px;cursor:pointer;}
   .alb-nav button:disabled{opacity:.35;cursor:default;}
+  /* ---- Tablero de juego ---- */
+  .a-tablero{padding:6px 0;}
+  .tb-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-bottom:8px;}
+  .tb-top input[type=range]{width:150px;}
+  .tb-scroll{overflow:auto;max-width:100%;max-height:82vh;border-radius:10px;background:#cfe6d6;border:3px solid #1c3a2c;-webkit-overflow-scrolling:touch;}
+  .tb-board{display:grid;gap:3px;padding:6px;grid-template-columns:repeat(11,var(--w));grid-template-rows:repeat(11,auto);width:max-content;}
+  .tb-cell{background:#e8f3ea;border:1.5px solid #2c4a3a;border-radius:4px;display:flex;flex-direction:column;min-height:calc(var(--w) * 3.15);overflow:hidden;color:#1d2b22;}
+  .tb-cell .tb-band{height:9px;background:var(--bc,#b8c4bb);flex:none;}
+  .tb-cell .tb-n{font-size:.62rem;font-weight:700;padding:1px 4px 0;opacity:.7;}
+  .tb-cell .tb-nm{font-size:.6rem;line-height:1.15;padding:0 4px 3px;font-weight:600;min-height:2.4em;}
+  .tb-cell.ext{background:#f6efd8;}
+  .tb-cell.ext .tb-nm{font-size:.7rem;text-align:center;padding-top:6px;}
+  .tb-faces{display:flex;flex-direction:column;gap:3px;padding:0 3px 3px;}
+  .tb-face{position:relative;width:100%;aspect-ratio:300/430;border-radius:3px;background:#d9dfd9;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .tb-face img{width:100%;height:100%;object-fit:cover;display:block;}
+  .tb-face.hole{opacity:.55;filter:grayscale(.85);}
+  .tb-face .ph{font-size:.8rem;font-weight:700;color:#4b5a50;}
+  .tb-face .lado{position:absolute;left:2px;top:2px;background:rgba(0,0,0,.62);color:#fff;font-size:.58rem;font-weight:700;border-radius:3px;padding:0 4px;}
+  .tb-face .chk{position:absolute;right:2px;bottom:2px;width:20px;height:20px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;font-size:.7rem;line-height:1;cursor:pointer;padding:0;}
+  .tb-face.own .chk{background:#2e7a1f;}
+  .tb-face .rep{position:absolute;right:2px;top:2px;background:#e0a800;color:#000;font-size:.58rem;border-radius:3px;padding:0 3px;}
+  .tb-center{grid-column:2/11;grid-row:2/11;background:radial-gradient(circle at 50% 30%,#e7f4ea,#c6dfcd);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:12px;min-height:0;}
+  .tb-center h3{margin:0;font-family:var(--font-title);font-size:1.25rem;color:#1c3a2c;}
+  .tb-decks{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;}
+  .tb-deck{cursor:pointer;text-align:center;width:calc(var(--w) * 1.6);}
+  .tb-pile{position:relative;width:100%;aspect-ratio:300/430;}
+  .tb-pile .tb-face{position:absolute;inset:0;box-shadow:0 2px 5px rgba(0,0,0,.35);}
+  .tb-deck b{display:block;font-size:.8rem;margin-top:6px;color:#1c3a2c;}
+  .tb-deck small{color:#3b5446;}
+  .tb-open{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(calc(var(--w) * 1.5),1fr));}
+  .tb-open .tb-face{width:100%;}
+  .tb-back{font:inherit;border:1px solid #2c4a3a;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;align-self:flex-start;}
   /* huecos de cromo */
   .alb-grid{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));align-content:start;}
   .alb-slot{position:relative;border-radius:6px;cursor:pointer;min-width:0;}
@@ -629,7 +661,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   <header class="top">
     <div>
       <h1><span class="brand"><span class="ico-tile sm" style="--ib:#E7E1F8;--if:#4B34A6;" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="7" width="15" height="19" rx="2.5" transform="rotate(-9 13.5 16.5)"/><rect x="11" y="6" width="15" height="20" rx="2.5" fill="currentColor" fill-opacity="0.16"/><path d="M18.5 11.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg></span>Mis Colecciones</span></h1>
-      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 20-dic-2026 21:25</span></div>
+      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 23-dic-2026 22:00</span></div>
     </div>
     <div class="userbox">
       <button class="btn small" type="button" onclick="openModal('modal-manual')">📖 Manual</button>
@@ -732,6 +764,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
         <option value="album-conm">Álbum de conmemorativas (país y año, con huecos)</option>
         <option value="album-mundo">Álbum de monedas del mundo (país, año y valor)</option>
         <option value="album-paginas">Álbum con páginas fotografiadas (láminas sobre la foto)</option>
+        <option value="album-tablero">Tablero de juego (cada carta en su casilla, caras A y B)</option>
       </select>
       <p class="hint" style="margin:4px 0 0;">Puedes cambiarla después en Ajustes.</p></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -832,6 +865,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
         <option value="album-conm">Álbum de conmemorativas (país y año, con huecos)</option>
         <option value="album-mundo">Álbum de monedas del mundo (país, año y valor)</option>
         <option value="album-paginas">Álbum con páginas fotografiadas (láminas sobre la foto)</option>
+        <option value="album-tablero">Tablero de juego (cada carta en su casilla, caras A y B)</option>
       </select>
       <p class="hint" style="margin:4px 0 0;">Al abrir la colección se ven expuestas las piezas que tienes. Puedes cambiar entre «Expositor/Álbum» y «Lista» sobre la tabla.</p>
       <div id="set-album-wrap" style="display:none;margin-top:8px;">
@@ -3022,7 +3056,7 @@ function actualizarVistaToggle(){
   if (vistaCid !== currentCollectionId) { vistaCid = currentCollectionId; vistaModo = 'expo'; }
   const tema = albumDe(currentCollectionMeta) || vitrinaDe(currentCollectionMeta);
   tg.style.display = tema ? '' : 'none';
-  tg.querySelector('[data-v=expo]').textContent = albumDe(currentCollectionMeta) ? '📖 Álbum' : '🏛️ Expositor';
+  tg.querySelector('[data-v=expo]').textContent = albumDe(currentCollectionMeta) === 'tablero' ? '🎲 Tablero' : albumDe(currentCollectionMeta) ? '📖 Álbum' : '🏛️ Expositor';
   const _ad = albumDe(currentCollectionMeta);
   // En los álbumes de monedas se mantiene la barra para poder filtrar por país y año.
   const _monedas = ['euro','conm','mundo'].includes(_ad?.tipo || _ad?.type || _ad) || esColeccionMoneda();
@@ -3170,6 +3204,7 @@ function albumDe(meta){
   if (/moneda/.test(t) && /mundo/.test(t)) return 'mundo';
   if (/euro/.test(t) && !/mundo/.test(t)) return 'euro';
   if (/cofrad|estampa/.test(t)) return 'cofrade';
+  if (/monopoly|tablero/.test(t)) return 'tablero';
   if (/cromo|album|panini|\blol\b|surprise/.test(t)) return 'cromos';
   return '';
 }
@@ -3386,6 +3421,7 @@ function renderAlbum(body){
   const meta = currentCollectionMeta, tipo = albumDe(meta);
   if (albState.cid !== currentCollectionId) albState = { cid: currentCollectionId, p: 0, huecos: null };
   albState.tipo = tipo;
+  if (tipo === 'tablero') return renderTablero(body);
   const huecosDef = tipo !== 'mundo';
   const huecos = albState.huecos ?? huecosDef;
   const pgs = [{ cover: true, tipoAlb: tipo }, ...paginasAlbum(tipo, meta, huecos)];
@@ -3411,6 +3447,64 @@ function renderAlbum(body){
   if (vis.length) cargarFotosExpo(vis, expoToken);
   cargarImgPaginas();
 }
+
+/* ---- Tablero de juego: cada carta en su casilla (caras A y B) y lo demás en mazos ---- */
+const TB_COL = { marron:'#8b5a3c', 'azul claro':'#9fd3f0', rosa:'#d6479a', naranja:'#f08a24', rojo:'#d8352a', amarillo:'#f2d21b', verde:'#2e9e5b', 'azul oscuro':'#1f56b8', estaciones:'#3a3a3a', servicios:'#9aa6ae' };
+const TB_STD = { 0:'SALIDA', 2:'Caja de Comunidad', 4:'Impuesto', 7:'Suerte', 10:'Cárcel / Visitas', 17:'Caja de Comunidad', 20:'Parking Gratuito', 22:'Suerte', 30:'Ve a la Cárcel', 33:'Caja de Comunidad', 36:'Suerte', 38:'Impuesto de lujo' };
+function tbPos(n){
+  if (n <= 10) return [11, 11 - n];
+  if (n < 20) return [21 - n, 1];
+  if (n <= 30) return [1, 1 + (n - 20)];
+  return [n - 29, 11];
+}
+function tbFace(i, lado){
+  const own = !!i.tengo;
+  const tag = lado === undefined ? '' : `<span class="lado">${escapeHtml(lado)}</span>`;
+  return `<div class="tb-face alb-slot ${own ? 'own' : 'hole'}" data-id="${i.id}" title="${escapeHtml((i.codigo || '') + ' · ' + (i.nombre || ''))}">
+    ${i.tieneFoto ? `<img id="exi-${i.id}" alt="" style="display:none;">` : ''}<span class="ph">${escapeHtml(i.codigo || '')}</span>${tag}
+    ${currentCollectionMeta.type === 'checklist' ? `<button type="button" class="chk" data-act="tengo">${own ? '✓' : '+'}</button>` : ''}${i.repetido ? '<span class="rep">R</span>' : ''}</div>`;
+}
+function renderTablero(body){
+  const meta = currentCollectionMeta, items = currentItems;
+  const kC = campoKey(meta, /^casilla/), kM = campoKey(meta, /^mazo/), kG = campoKey(meta, /^grupo|^color/), kL = campoKey(meta, /^cara|^lado/);
+  const w = albState.tbW || 70;
+  const porCas = new Map(), sueltos = [];
+  items.forEach(i => {
+    const raw = campoVal(i, kC), n = /^\d+$/.test(raw) ? parseInt(raw, 10) : -1;
+    if (n >= 0 && n <= 39) { if (!porCas.has(n)) porCas.set(n, []); porCas.get(n).push(i); } else sueltos.push(i);
+  });
+  const ladoDe = i => { const l = campoVal(i, kL).trim().charAt(0).toUpperCase(); if (/^[A-Z]$/.test(l)) return l; const m = String(i.codigo || '').match(/([A-Za-z])$/); return m ? m[1].toUpperCase() : ''; };
+  let celdas = '';
+  for (let n = 0; n < 40; n++) {
+    const [r, c] = tbPos(n), its = (porCas.get(n) || []).sort((a, b) => cmpEs(a.codigo, b.codigo));
+    const g = its.length ? norm(campoVal(its[0], kG)) : '';
+    const nm = its.length ? (its[0].nombre || its[0].codigo) : (TB_STD[n] || '');
+    celdas += `<div class="tb-cell ${its.length ? '' : 'ext'}" style="grid-row:${r};grid-column:${c};${TB_COL[g] ? '--bc:' + TB_COL[g] : ''}">
+      ${its.length ? '<div class="tb-band"></div>' : ''}<div class="tb-n">${n}</div><div class="tb-nm">${escapeHtml(nm)}</div>
+      <div class="tb-faces">${its.map(i => tbFace(i, its.length > 1 ? ladoDe(i) : '')).join('')}</div></div>`;
+  }
+  const mazos = new Map();
+  sueltos.forEach(i => { const m = (campoVal(i, kM) || 'Otros').trim(); if (!mazos.has(m)) mazos.set(m, []); mazos.get(m).push(i); });
+  let centro;
+  if (albState.deck && mazos.has(albState.deck)) {
+    const l = mazos.get(albState.deck).sort((a, b) => cmpEs(a.codigo, b.codigo));
+    centro = `<button type="button" class="tb-back" data-deckclose="1">◀ Volver al tablero</button><h3>${escapeHtml(albState.deck)} · ${l.length}</h3><div class="tb-open">${l.map(i => tbFace(i)).join('')}</div>`;
+  } else {
+    albState.deck = null;
+    const dk = [...mazos.entries()].map(([nom, l]) => {
+      const top = l.slice(0, 4);
+      return `<div class="tb-deck" data-deck="${escapeHtml(nom)}"><div class="tb-pile">${top.map((i, k) => `<div style="position:absolute;inset:0;transform:translate(${k * 5}px,${-k * 4}px)">${tbFace(i)}</div>`).join('')}</div><b>${escapeHtml(nom)}</b><small>${l.length} ${l.length === 1 ? 'elemento' : 'elementos'}</small></div>`;
+    }).join('');
+    centro = `<h3>${escapeHtml(meta.name)}</h3><div style="font-size:.8rem;color:#3b5446;">Lo que no tiene casilla (portadas, piezas, extras…) queda aquí en mazos. Para colocar algo en el tablero, ponle un número de <b>Casilla</b> del 0 al 39.</div>
+      <div class="tb-decks">${dk || '<i style="color:#3b5446">No hay elementos sueltos.</i>'}</div>`;
+  }
+  const tg = items.filter(i => i.tengo).length;
+  body.innerHTML = `<div class="alb a-tablero" style="--w:${w}px">
+    <div class="tb-top"><span>${tg} de ${items.length} conseguidas</span><label>Tamaño <input id="tb-zoom" type="range" min="44" max="150" step="2" value="${w}"></label></div>
+    <div class="tb-scroll"><div class="tb-board">${celdas}<div class="tb-center">${centro}</div></div></div></div>`;
+  const vis = [...document.querySelectorAll('#detail-body [id^="exi-"]')].map(e => e.id.slice(4));
+  if (vis.length) cargarFotosExpo(vis, expoToken);
+}
 async function cargarImgPaginas(){
   const cid = currentCollectionId;
   if (expoCache.cid !== cid) expoCache = { cid, map: new Map() };
@@ -3427,16 +3521,18 @@ function albIr(n){ albState.p = n; renderDetailBody(); }
 function albPaso(d){ albIr(albState.p + d * (albState.doble ? 2 : 1)); }
 document.getElementById('detail-body').addEventListener('click', e => {
   const alb = e.target.closest('.alb'); if (!alb) return;
+  const dk = e.target.closest('[data-deck]'); if (dk) { albState.deck = dk.dataset.deck; renderDetailBody(); return; }
+  if (e.target.closest('[data-deckclose]')) { albState.deck = null; renderDetailBody(); return; }
   const nav = e.target.closest('.alb-nav [data-dir]'); if (nav) { albPaso(+nav.dataset.dir); return; }
   if (e.target.closest('#alb-huecos')) { albState.huecos = !(albState.huecos ?? (albState.tipo !== 'mundo')); albState.p = Math.min(albState.p, 1); renderDetailBody(); return; }
   const slot = e.target.closest('.alb-slot'); if (!slot) { if (e.target.closest('.alb-cover')) albPaso(1); return; }
   const it = currentItems.find(i => i.id === slot.dataset.id); if (!it) return;
   if (e.target.closest('.chk')) { toggleTengo(it.id, !it.tengo); return; }
   if (currentCollectionMeta.type === 'libre') openFichaDetail(it.id);
-  else if (it.tieneFoto && it.tengo) viewPhoto(it.id);
+  else if (it.tieneFoto && (it.tengo || albState.tipo === 'tablero')) viewPhoto(it.id);
   else openEditItem(it.id);
 });
-document.getElementById('detail-body').addEventListener('change', e => { if (e.target.id === 'alb-jump') albIr(+e.target.value); });
+document.getElementById('detail-body').addEventListener('change', e => { if (e.target.id === 'alb-jump') albIr(+e.target.value); if (e.target.id === 'tb-zoom') { albState.tbW = +e.target.value; renderDetailBody(); } });
 document.getElementById('detail-body').addEventListener('keydown', e => {
   if (e.target.id !== 'alb-q' || e.key !== 'Enter') return;
   const q = norm(e.target.value); if (!q) return;
