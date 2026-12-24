@@ -221,6 +221,19 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   .tb-deck small{color:#3b5446;}
   .tb-open{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(calc(var(--w) * 1.5),1fr));}
   .tb-open .tb-face{width:100%;}
+  .tbp{position:relative;line-height:0;margin:0 auto;}
+  .tbp-bg{width:100%;display:block;}
+  .tbp-c{position:absolute;display:flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;cursor:pointer;}
+  .tbp-c .tb-face{width:100%;height:100%;aspect-ratio:auto;background:transparent;box-shadow:0 1px 4px rgba(0,0,0,.55);}
+  .tbp-c .tb-face img{object-fit:contain;}
+  .tbp-ph{aspect-ratio:1917/1932;display:flex;align-items:center;justify-content:center;background:#cfe6d6;color:#3b5446;line-height:1.3;text-align:center;font-size:.9rem;}
+  .tb-below{margin-top:12px;background:#e4f1e8;border-radius:10px;padding:12px;color:#1c3a2c;}
+  .tb-below h3{margin:0 0 8px;font-family:var(--font-title);font-size:1.1rem;}
+  .tb-pop{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;}
+  .tb-pop .pp{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-height:78vh;overflow:auto;}
+  .tb-pop figure{margin:0;color:#fff;font-size:.8rem;text-align:center;}
+  .tb-pop img{max-height:68vh;max-width:44vw;border-radius:8px;display:block;margin:0 auto 4px;}
+  .tb-pop .tb-back{background:#fff;}
   .tb-back{font:inherit;border:1px solid #2c4a3a;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;align-self:flex-start;}
   /* huecos de cromo */
   .alb-grid{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));align-content:start;}
@@ -661,7 +674,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   <header class="top">
     <div>
       <h1><span class="brand"><span class="ico-tile sm" style="--ib:#E7E1F8;--if:#4B34A6;" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="7" width="15" height="19" rx="2.5" transform="rotate(-9 13.5 16.5)"/><rect x="11" y="6" width="15" height="20" rx="2.5" fill="currentColor" fill-opacity="0.16"/><path d="M18.5 11.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg></span>Mis Colecciones</span></h1>
-      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 23-dic-2026 22:00</span></div>
+      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 24-dic-2026 00:10</span></div>
     </div>
     <div class="userbox">
       <button class="btn small" type="button" onclick="openModal('modal-manual')">📖 Manual</button>
@@ -1720,6 +1733,14 @@ document.getElementById('photos-bulk-input').onchange = async (e) => {
     currentCollectionMeta.paginasAlbum = todas;
     pgKeys.forEach(k => usados.add(k));
     ok += pgKeys.length;
+  }
+  const tbKey = Object.keys(fotos).find(k => k.trim().toLowerCase() === 'tablero');
+  if (tbKey) {
+    delete fotosN[nk(tbKey)];
+    ops.push(['set', doc(db, photosPath(currentCollectionId), 'tablero-bg'), { data: fotos[tbKey], bg: true, updatedAt: serverTimestamp() }]);
+    ops.push(['update', doc(db, colPath(), currentCollectionId), { tableroFoto: true }]);
+    currentCollectionMeta.tableroFoto = true; usados.add(tbKey); ok++;
+    if (expoCache.map) expoCache.map.delete('tablero-bg');
   }
   currentItems.forEach(i => {
     const c0 = codesOf(i).map(nk).find(c => fotosN[c]); const c = c0 && fotosN[c0]; if (!c) return;
@@ -3499,11 +3520,56 @@ function renderTablero(body){
       <div class="tb-decks">${dk || '<i style="color:#3b5446">No hay elementos sueltos.</i>'}</div>`;
   }
   const tg = items.filter(i => i.tengo).length;
+  const foto = !!meta.tableroFoto && albState.tbModo !== 'grid';
+  const modoBtn = meta.tableroFoto ? `<button type="button" class="tb-back" data-tbmodo="1">${foto ? 'Ver como cuadrícula' : 'Ver sobre la foto'}</button>` : '';
+  if (foto) {
+    const bw = albState.tbB || 900, X = [255, 1675, 1917], Y = [272, 1687, 1932], sx = (X[1] - X[0]) / 9, sy = (Y[1] - Y[0]) / 9, FW = 1917, FH = 1932;
+    const caja = n => { const [r, c] = tbPos(n);
+      const x0 = c === 1 ? 0 : c === 11 ? X[1] : X[0] + (c - 2) * sx, x1 = c === 1 ? X[0] : c === 11 ? X[2] : X[0] + (c - 1) * sx;
+      const y0 = r === 1 ? 0 : r === 11 ? Y[1] : Y[0] + (r - 2) * sy, y1 = r === 1 ? Y[0] : r === 11 ? Y[2] : Y[0] + (r - 1) * sy;
+      return `left:${(x0 / FW * 100).toFixed(2)}%;top:${(y0 / FH * 100).toFixed(2)}%;width:${((x1 - x0) / FW * 100).toFixed(2)}%;height:${((y1 - y0) / FH * 100).toFixed(2)}%`; };
+    let cajas = '';
+    porCas.forEach((its, n) => {
+      its.sort((a, b) => cmpEs(a.codigo, b.codigo));
+      const a = its.find(i => ladoDe(i) === 'A') || its[0];
+      cajas += `<div class="tbp-c" data-cas="${n}" style="${caja(n)}">${tbFace(a)}</div>`;
+    });
+    let pop = '';
+    if (albState.pop != null && porCas.has(albState.pop)) {
+      const l = porCas.get(albState.pop);
+      pop = `<div class="tb-pop"><div class="pp">${l.map(i => `<figure><img data-popid="${i.id}" alt="" style="display:none"><figcaption>${escapeHtml((i.codigo || '') + ' · ' + (i.nombre || ''))}${i.tengo ? ' ✓' : ''}</figcaption></figure>`).join('')}</div><button type="button" class="tb-back" data-popclose="1">Cerrar</button></div>`;
+    }
+    const below = mazos.size ? `<div class="tb-below">${centro}</div>` : '';
+    body.innerHTML = `<div class="alb a-tablero" style="--w:${Math.round(bw / 11)}px">
+      <div class="tb-top"><span>${tg} de ${items.length} conseguidas</span><label>Tamaño <input id="tb-zoomb" type="range" min="360" max="1800" step="20" value="${bw}"></label>${modoBtn}</div>
+      <div class="tb-scroll"><div class="tbp" style="width:${bw}px"><img class="tbp-bg" id="tbp-bg" alt="Tablero" style="display:none"><div class="tbp-ph" id="tbp-ph">Cargando el tablero…</div>${cajas}</div></div>${below}${pop}</div>`;
+    const vis = [...document.querySelectorAll('#detail-body [id^="exi-"]')].map(e => e.id.slice(4));
+    if (vis.length) cargarFotosExpo(vis, expoToken);
+    tbCargarFondo(); tbPintarPop();
+    return;
+  }
   body.innerHTML = `<div class="alb a-tablero" style="--w:${w}px">
-    <div class="tb-top"><span>${tg} de ${items.length} conseguidas</span><label>Tamaño <input id="tb-zoom" type="range" min="44" max="150" step="2" value="${w}"></label></div>
+    <div class="tb-top"><span>${tg} de ${items.length} conseguidas</span><label>Tamaño <input id="tb-zoom" type="range" min="44" max="150" step="2" value="${w}"></label>${modoBtn}</div>
     <div class="tb-scroll"><div class="tb-board">${celdas}<div class="tb-center">${centro}</div></div></div></div>`;
   const vis = [...document.querySelectorAll('#detail-body [id^="exi-"]')].map(e => e.id.slice(4));
   if (vis.length) cargarFotosExpo(vis, expoToken);
+}
+async function tbCargarFondo(){
+  const cid = currentCollectionId;
+  if (expoCache.cid !== cid) expoCache = { cid, map: new Map() };
+  let d = expoCache.map.get('tablero-bg');
+  if (!d) { const sn = await getDoc(doc(db, photosPath(cid), 'tablero-bg')).catch(() => null); if (sn && sn.exists()) { d = sn.data().data; expoCache.map.set('tablero-bg', d); } }
+  const img = document.getElementById('tbp-bg'), ph = document.getElementById('tbp-ph');
+  if (d && img) { img.src = d; img.style.display = ''; if (ph) ph.style.display = 'none'; }
+  else if (ph) ph.textContent = 'No hay foto del tablero. Carga el archivo de fotos del Monopoly (incluye la imagen del tablero).';
+}
+async function tbPintarPop(){
+  const cid = currentCollectionId;
+  for (const im of document.querySelectorAll('#detail-body img[data-popid]')) {
+    const id = im.dataset.popid; let d = expoCache.map.get(id);
+    if (!d) { const sn = await getDoc(doc(db, photosPath(cid), id)).catch(() => null); if (sn && sn.exists()) { d = sn.data().data; expoCache.map.set(id, d); } }
+    if (d) { im.src = d; im.style.display = ''; }
+  }
 }
 async function cargarImgPaginas(){
   const cid = currentCollectionId;
@@ -3523,6 +3589,9 @@ document.getElementById('detail-body').addEventListener('click', e => {
   const alb = e.target.closest('.alb'); if (!alb) return;
   const dk = e.target.closest('[data-deck]'); if (dk) { albState.deck = dk.dataset.deck; renderDetailBody(); return; }
   if (e.target.closest('[data-deckclose]')) { albState.deck = null; renderDetailBody(); return; }
+  if (e.target.closest('[data-popclose]')) { albState.pop = null; renderDetailBody(); return; }
+  if (e.target.closest('[data-tbmodo]')) { albState.tbModo = albState.tbModo === 'grid' ? 'foto' : 'grid'; renderDetailBody(); return; }
+  const pc = e.target.closest('.tbp-c'); if (pc && !e.target.closest('.chk')) { albState.pop = +pc.dataset.cas; renderDetailBody(); return; }
   const nav = e.target.closest('.alb-nav [data-dir]'); if (nav) { albPaso(+nav.dataset.dir); return; }
   if (e.target.closest('#alb-huecos')) { albState.huecos = !(albState.huecos ?? (albState.tipo !== 'mundo')); albState.p = Math.min(albState.p, 1); renderDetailBody(); return; }
   const slot = e.target.closest('.alb-slot'); if (!slot) { if (e.target.closest('.alb-cover')) albPaso(1); return; }
@@ -3532,7 +3601,7 @@ document.getElementById('detail-body').addEventListener('click', e => {
   else if (it.tieneFoto && (it.tengo || albState.tipo === 'tablero')) viewPhoto(it.id);
   else openEditItem(it.id);
 });
-document.getElementById('detail-body').addEventListener('change', e => { if (e.target.id === 'alb-jump') albIr(+e.target.value); if (e.target.id === 'tb-zoom') { albState.tbW = +e.target.value; renderDetailBody(); } });
+document.getElementById('detail-body').addEventListener('change', e => { if (e.target.id === 'alb-jump') albIr(+e.target.value); if (e.target.id === 'tb-zoom') { albState.tbW = +e.target.value; renderDetailBody(); } if (e.target.id === 'tb-zoomb') { albState.tbB = +e.target.value; renderDetailBody(); } });
 document.getElementById('detail-body').addEventListener('keydown', e => {
   if (e.target.id !== 'alb-q' || e.key !== 'Enter') return;
   const q = norm(e.target.value); if (!q) return;
