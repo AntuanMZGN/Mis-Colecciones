@@ -190,6 +190,20 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   .alb-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:.84rem;color:var(--muted);}
   .alb-nav button{font:inherit;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 18px;cursor:pointer;}
   .alb-nav button:disabled{opacity:.35;cursor:default;}
+  /* ---- Álbum con fotos de páginas ---- */
+  .a-fotopag .alb-book{background:#17161b;gap:3px;max-width:1100px;margin:0 auto;align-items:flex-start;padding:8px;}
+  .a-fotopag .fp-pg{flex:1 1 0;min-width:0;}
+  .a-fotopag .fp-pg.solo{max-width:560px;margin:0 auto;}
+  .a-fotopag .fp-pg.v{visibility:hidden;}
+  .fp-wrap{position:relative;width:100%;background:#2a2a30;overflow:hidden;border-radius:3px;}
+  .fp-bg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .fp-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#aaa;font-size:.8rem;}
+  .fp-s{position:absolute;cursor:pointer;}
+  .fp-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:2%;box-shadow:0 1px 4px rgba(0,0,0,.5);}
+  .fp-s img.rot{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);}
+  .fp-s.hole:hover{outline:2px solid #ffd54a;}
+  .fp-s .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,120,60,.8);color:#fff;font-size:.8rem;font-weight:700;border-radius:3px;}
+  .fp-cap{text-align:center;font-size:.72rem;color:#b9b6c2;padding:5px 0 1px;}
   /* ---- Tablero de juego ---- */
   .a-tablero{padding:6px 0;}
   .tb-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-bottom:8px;}
@@ -674,7 +688,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   <header class="top">
     <div>
       <h1><span class="brand"><span class="ico-tile sm" style="--ib:#E7E1F8;--if:#4B34A6;" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="7" width="15" height="19" rx="2.5" transform="rotate(-9 13.5 16.5)"/><rect x="11" y="6" width="15" height="20" rx="2.5" fill="currentColor" fill-opacity="0.16"/><path d="M18.5 11.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg></span>Mis Colecciones</span></h1>
-      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 24-dic-2026 00:10</span></div>
+      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 27-dic-2026 10:00</span></div>
     </div>
     <div class="userbox">
       <button class="btn small" type="button" onclick="openModal('modal-manual')">📖 Manual</button>
@@ -1741,6 +1755,19 @@ document.getElementById('photos-bulk-input').onchange = async (e) => {
     ops.push(['update', doc(db, colPath(), currentCollectionId), { tableroFoto: true }]);
     currentCollectionMeta.tableroFoto = true; usados.add(tbKey); ok++;
     if (expoCache.map) expoCache.map.delete('tablero-bg');
+  }
+  const alKey = Object.keys(fotos).find(k => k.trim() === '_album');
+  if (alKey) {
+    delete fotosN[nk(alKey)]; usados.add(alKey);
+    const nuevas = (fotos[alKey] && fotos[alKey].pages) || [];
+    const mapa = new Map((currentCollectionMeta.albumFoto || []).map(p => [p.id, p]));
+    nuevas.forEach(p => mapa.set(p.id, p));
+    const todas = [...mapa.values()].sort((a, b) => a.o - b.o);
+    nuevas.forEach(p => { const k = 'pf-' + p.id; if (fotos[k] == null) return;
+      ops.push(['set', doc(db, photosPath(currentCollectionId), k), { data: fotos[k], pf: true, updatedAt: serverTimestamp() }]);
+      delete fotosN[nk(k)]; usados.add(k); ok++; });
+    ops.push(['update', doc(db, colPath(), currentCollectionId), { albumFoto: todas }]);
+    currentCollectionMeta.albumFoto = todas;
   }
   currentItems.forEach(i => {
     const c0 = codesOf(i).map(nk).find(c => fotosN[c]); const c = c0 && fotosN[c0]; if (!c) return;
@@ -3216,6 +3243,7 @@ const ALB_ISO = {'alemania':'DE','andorra':'AD','austria':'AT','bulgaria':'BG','
 function banderaDe(p){ const c = ALB_ISO[norm(p)]; return c ? String.fromCodePoint(...[...c].map(ch => 127397 + ch.charCodeAt(0))) : ''; }
 function albumDe(meta){
   if (!meta) return '';
+  if (Array.isArray(meta.albumFoto) && meta.albumFoto.length) return 'fotopag';
   const v = meta.vitrina || '';
   if (v.startsWith('album-')) return v.slice(6);
   if (v) return '';
@@ -3442,6 +3470,7 @@ function renderAlbum(body){
   const meta = currentCollectionMeta, tipo = albumDe(meta);
   if (albState.cid !== currentCollectionId) albState = { cid: currentCollectionId, p: 0, huecos: null };
   albState.tipo = tipo;
+  if (tipo === 'fotopag') return renderFotoPag(body);
   if (tipo === 'tablero') return renderTablero(body);
   const huecosDef = tipo !== 'mundo';
   const huecos = albState.huecos ?? huecosDef;
@@ -3583,8 +3612,74 @@ async function cargarImgPaginas(){
     else if (ph) ph.querySelector('small').textContent = 'sin foto';
   }
 }
-function albIr(n){ albState.p = n; renderDetailBody(); }
-function albPaso(d){ albIr(albState.p + d * (albState.doble ? 2 : 1)); }
+function albIr(n){ if (albState.tipo === 'fotopag') albState.fp = n; else albState.p = n; renderDetailBody(); }
+function albPaso(d){
+  if (albState.tipo === 'fotopag') {
+    const sp = albState.fpSp || [], P = albState.fpN || 0;
+    if (albState.doble && sp.length) {
+      const si = Math.max(0, Math.min(sp.length - 1, sp.findIndex(x => x.includes(albState.fp)) + d));
+      albState.fp = sp[si].find(k => k != null);
+    } else albState.fp = Math.max(0, Math.min(P - 1, albState.fp + d));
+    renderDetailBody(); return;
+  }
+  albIr(albState.p + d * (albState.doble ? 2 : 1));
+}
+/* ---- Álbum con fotos de las páginas: cada cromo encima de su casilla ---- */
+function renderFotoPag(body){
+  const meta = currentCollectionMeta;
+  const P = (meta.albumFoto || []).slice().sort((a, b) => a.o - b.o);
+  const nkc = v => String(v ?? '').trim().toLowerCase().replace(/^0+(?=\d)/, '');
+  const porCod = new Map(); currentItems.forEach(i => porCod.set(nkc(i.codigo), i));
+  const doble = window.innerWidth >= 860, n = P.length;
+  albState.fp = Math.max(0, Math.min(albState.fp ?? 0, n - 1));
+  const ult = n > 1 && P[n - 1].t === 'back' ? n - 1 : -1, medio = [];
+  for (let k = 1; k < n; k++) if (k !== ult) medio.push(k);
+  const sp = [[null, 0]]; for (let k = 0; k < medio.length; k += 2) sp.push([medio[k], medio[k + 1] ?? null]);
+  if (ult > 0) sp.push([ult, null]);
+  albState.fpSp = sp; albState.fpN = n; albState.doble = doble;
+  const si = Math.max(0, sp.findIndex(x => x.includes(albState.fp)));
+  const cuenta = pg => { const its = pg.s.map(s => porCod.get(nkc(s.c))).filter(Boolean); return [its.filter(i => i.tengo).length, pg.s.length]; };
+  const pagina = (k, lado) => {
+    if (k == null) return `<div class="fp-pg v ${lado}"></div>`;
+    const pg = P[k], a = pg.a || 0.78;
+    const slots = pg.s.map(s => {
+      const it = porCod.get(nkc(s.c)), own = !!(it && it.tengo);
+      let img = '';
+      if (own && it.tieneFoto) {
+        const rot = s.r ? `class="rot" style="display:none;${s.r === 2 ? 'transform:translate(-50%,-50%) rotate(-90deg);' : ''}width:${(s.h / (a * s.w) * 100).toFixed(1)}%;height:${(s.w * a / s.h * 100).toFixed(1)}%"` : 'style="display:none"';
+        img = `<img id="exi-${it.id}" alt="" ${rot}>`;
+      } else if (own) img = `<span class="ph">✓ ${escapeHtml(s.c)}</span>`;
+      return `<div class="fp-s alb-slot ${own ? 'own' : 'hole'}" data-id="${it ? it.id : ''}" title="${escapeHtml(s.c + (it && it.nombre ? ' · ' + it.nombre : ''))}" style="left:${s.x / 10}%;top:${s.y / 10}%;width:${s.w / 10}%;height:${s.h / 10}%">${img}</div>`;
+    }).join('');
+    const [t, tot] = pg.s.length ? cuenta(pg) : [0, 0];
+    return `<div class="fp-pg ${lado}"><div class="fp-wrap" style="aspect-ratio:${a}"><img class="fp-bg" data-pf="${escapeHtml(pg.id)}" alt="" style="display:none"><div class="fp-ld" data-pfph="${escapeHtml(pg.id)}">Cargando página…</div>${slots}</div><div class="fp-cap">${escapeHtml(pg.l || '')}${tot ? ` · ${t}/${tot}` : ''}</div></div>`;
+  };
+  const tg = currentItems.filter(i => i.tengo).length;
+  const opts = P.map((pg, k) => `<option value="${k}" ${k === albState.fp || (doble && sp[si].includes(k)) ? 'selected' : ''}>${escapeHtml(pg.l || pg.id)}</option>`).join('');
+  const L = sp[si][0], R = sp[si][1];
+  const lbl = doble ? `Páginas ${sp[si].filter(k => k != null).map(k => k + 1).join('–')}` : `Página ${albState.fp + 1}`;
+  const prevOk = doble ? si > 0 : albState.fp > 0, nextOk = doble ? si < sp.length - 1 : albState.fp < n - 1;
+  body.innerHTML = `<div class="alb a-fotopag">
+    <div class="alb-top"><span class="alb-stat">${tg} de ${currentItems.length} conseguidas · ${n} páginas</span><select id="alb-jump">${opts}</select></div>
+    <div class="alb-book">${doble ? pagina(L, 'l') + pagina(R, 'r') : pagina(albState.fp, 'solo')}</div>
+    <div class="alb-nav"><button type="button" data-dir="-1" ${prevOk ? '' : 'disabled'}>◀ Anterior</button><span>${lbl} de ${n}</span><button type="button" data-dir="1" ${nextOk ? '' : 'disabled'}>Siguiente ▶</button></div></div>`;
+  const vis = [...document.querySelectorAll('#detail-body [id^="exi-"]')].map(e => e.id.slice(4));
+  if (vis.length) cargarFotosExpo(vis, expoToken);
+  cargarImgFp();
+}
+async function cargarImgFp(){
+  const cid = currentCollectionId;
+  if (expoCache.cid !== cid) expoCache = { cid, map: new Map() };
+  for (const img of document.querySelectorAll('#detail-body img[data-pf]')) {
+    const id = img.dataset.pf, key = 'pf-' + id;
+    let d = expoCache.map.get(key);
+    if (!d) { const sn = await getDoc(doc(db, photosPath(cid), key)).catch(() => null); if (sn && sn.exists()) { d = sn.data().data; expoCache.map.set(key, d); } }
+    const ph = document.querySelector(`#detail-body [data-pfph="${id}"]`);
+    if (d) { img.src = d; img.style.display = ''; if (ph) ph.style.display = 'none'; }
+    else if (ph) ph.textContent = 'Falta la foto de esta página. Carga el archivo del álbum.';
+  }
+}
+
 document.getElementById('detail-body').addEventListener('click', e => {
   const alb = e.target.closest('.alb'); if (!alb) return;
   const dk = e.target.closest('[data-deck]'); if (dk) { albState.deck = dk.dataset.deck; renderDetailBody(); return; }
