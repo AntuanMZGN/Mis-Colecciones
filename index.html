@@ -198,7 +198,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   .fp-wrap{position:relative;width:100%;background:#2a2a30;overflow:hidden;border-radius:3px;}
   .fp-bg{position:absolute;inset:0;width:100%;height:100%;display:block;}
   .fp-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#aaa;font-size:.8rem;}
-  .fp-s{position:absolute;cursor:pointer;}
+  .a-fotopag .fp-s{position:absolute;cursor:pointer;border-radius:0;min-width:0;}
   .fp-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:2%;box-shadow:0 1px 4px rgba(0,0,0,.5);}
   .fp-s img.rot{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);}
   .fp-s.hole:hover{outline:2px solid #ffd54a;}
@@ -688,7 +688,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   <header class="top">
     <div>
       <h1><span class="brand"><span class="ico-tile sm" style="--ib:#E7E1F8;--if:#4B34A6;" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="7" width="15" height="19" rx="2.5" transform="rotate(-9 13.5 16.5)"/><rect x="11" y="6" width="15" height="20" rx="2.5" fill="currentColor" fill-opacity="0.16"/><path d="M18.5 11.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg></span>Mis Colecciones</span></h1>
-      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 27-dic-2026 10:00</span></div>
+      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 27-dic-2026 10:20</span></div>
     </div>
     <div class="userbox">
       <button class="btn small" type="button" onclick="openModal('modal-manual')">📖 Manual</button>
@@ -1760,7 +1760,9 @@ document.getElementById('photos-bulk-input').onchange = async (e) => {
   if (alKey) {
     delete fotosN[nk(alKey)]; usados.add(alKey);
     const nuevas = (fotos[alKey] && fotos[alKey].pages) || [];
-    const mapa = new Map((currentCollectionMeta.albumFoto || []).map(p => [p.id, p]));
+    let previas = currentCollectionMeta.albumFoto || [];
+    try { const sn = await getDoc(doc(db, colPath(), currentCollectionId)); if (sn.exists() && Array.isArray(sn.data().albumFoto)) previas = sn.data().albumFoto; } catch (e) {}
+    const mapa = new Map(previas.map(p => [p.id, p]));
     nuevas.forEach(p => mapa.set(p.id, p));
     const todas = [...mapa.values()].sort((a, b) => a.o - b.o);
     nuevas.forEach(p => { const k = 'pf-' + p.id; if (fotos[k] == null) return;
