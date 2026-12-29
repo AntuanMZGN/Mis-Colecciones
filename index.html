@@ -203,6 +203,15 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   .fp-s img.rot{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);}
   .fp-s.hole:hover{outline:2px solid #ffd54a;}
   .fp-s .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,120,60,.8);color:#fff;font-size:.8rem;font-weight:700;border-radius:3px;}
+  .fp-comp{background:#efe9da;color:#2a2418;border-radius:3px;padding:18px 14px 16px;min-height:60vh;}
+  .fp-comp h3{font-family:var(--font-title);font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;margin:0 0 4px;font-weight:500;}
+  .fp-comp p{text-align:center;font-size:.78rem;color:#6d6147;margin:0 0 14px;}
+  .fp-cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;}
+  .fp-cc .alb-slot{position:relative;width:100%;aspect-ratio:5/7;background:#e0d7bf;border:2px dashed #a89a78;border-radius:3px;overflow:hidden;}
+  .fp-cc .alb-slot.own{border:none;background:#2a2a30;}
+  .fp-cc .alb-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+  .fp-cc .alb-slot .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,120,60,.8);color:#fff;font-weight:700;}
+  .fp-cn{font-size:.7rem;text-align:center;margin-top:4px;line-height:1.25;color:#4a4130;word-break:break-word;}
   .fp-cap{text-align:center;font-size:.72rem;color:#b9b6c2;padding:5px 0 1px;}
   /* ---- Tablero de juego ---- */
   .a-tablero{padding:6px 0;}
@@ -714,7 +723,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   <header class="top">
     <div>
       <h1><span class="brand"><span class="ico-tile sm" style="--ib:#E7E1F8;--if:#4B34A6;" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="7" width="15" height="19" rx="2.5" transform="rotate(-9 13.5 16.5)"/><rect x="11" y="6" width="15" height="20" rx="2.5" fill="currentColor" fill-opacity="0.16"/><path d="M18.5 11.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg></span>Mis Colecciones</span></h1>
-      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 28-dic-2026 10:30</span></div>
+      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 29-dic-2026 10:00</span></div>
     </div>
     <div class="userbox">
       <button class="btn small" type="button" onclick="openModal('modal-manual')">Manual</button>
@@ -3705,18 +3714,33 @@ function renderFotoPag(body){
   const P = (meta.albumFoto || []).slice().sort((a, b) => a.o - b.o);
   const nkc = v => String(v ?? '').trim().toLowerCase().replace(/^0+(?=\d)/, '');
   const porCod = new Map(); currentItems.forEach(i => porCod.set(nkc(i.codigo), i));
+  const slotCods = new Set(); P.forEach(pg => (pg.s || []).forEach(sl => slotCods.add(nkc(sl.c))));
+  const extras = currentItems.filter(i => !slotCods.has(nkc(i.codigo))).sort((a, b) => String(a.codigo).localeCompare(String(b.codigo), 'es', { numeric: true }));
+  if (extras.length) P.push({ id: '__comp', t: 'comp', l: 'Complementos de la colección', s: [] });
+  const compIdx = extras.length ? P.length - 1 : -1;
   const doble = window.innerWidth >= 860, n = P.length;
   albState.fp = Math.max(0, Math.min(albState.fp ?? 0, n - 1));
-  const ult = n > 1 && P[n - 1].t === 'back' ? n - 1 : -1, medio = [];
-  for (let k = 1; k < n; k++) if (k !== ult) medio.push(k);
+  const bi = P.findIndex(x => x.t === 'back'), ult = bi > 0 ? bi : -1, medio = [];
+  for (let k = 1; k < n; k++) if (k !== ult && k !== compIdx) medio.push(k);
   const sp = [[null, 0]]; for (let k = 0; k < medio.length; k += 2) sp.push([medio[k], medio[k + 1] ?? null]);
   if (ult > 0) sp.push([ult, null]);
+  if (compIdx > 0) sp.push([compIdx, null]);
   albState.fpSp = sp; albState.fpN = n; albState.doble = doble;
   const si = Math.max(0, sp.findIndex(x => x.includes(albState.fp)));
   const cuenta = pg => { const its = pg.s.map(s => porCod.get(nkc(s.c))).filter(Boolean); return [its.filter(i => i.tengo).length, pg.s.length]; };
   const pagina = (k, lado) => {
     if (k == null) return `<div class="fp-pg v ${lado}"></div>`;
     const pg = P[k], a = pg.a || 0.78;
+    if (pg.t === 'comp') {
+      const cards = extras.map(it => {
+        const own = !!it.tengo; let img = '';
+        if (own && it.tieneFoto) img = `<img id="exi-${it.id}" alt="" style="display:none">`;
+        else if (own) img = `<span class="ph">✓</span>`;
+        return `<div class="fp-cc"><div class="alb-slot ${own ? 'own' : 'hole'}" data-id="${it.id}" title="${escapeHtml(it.codigo + (it.nombre ? ' · ' + it.nombre : ''))}">${img}</div><div class="fp-cn"><b>${escapeHtml(it.codigo)}</b>${it.nombre ? ' · ' + escapeHtml(it.nombre) : ''}</div></div>`;
+      }).join('');
+      const tn = extras.filter(i => i.tengo).length;
+      return `<div class="fp-pg ${lado}"><div class="fp-comp"><h3>Complementos de la colección</h3><p>Piezas que pertenecen a la colección pero no tienen casilla en el álbum.</p><div class="fp-cg">${cards}</div></div><div class="fp-cap">Complementos · ${tn}/${extras.length}</div></div>`;
+    }
     const slots = pg.s.map(s => {
       const it = porCod.get(nkc(s.c)), own = !!(it && it.tengo);
       let img = '';
