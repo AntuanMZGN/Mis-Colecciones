@@ -736,7 +736,7 @@ var _l=document.createElement("link");_l.rel="manifest";_l.href=URL.createObject
   <header class="top">
     <div>
       <h1><span class="brand"><span class="ico-tile sm" style="--ib:#E7E1F8;--if:#4B34A6;" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="7" width="15" height="19" rx="2.5" transform="rotate(-9 13.5 16.5)"/><rect x="11" y="6" width="15" height="20" rx="2.5" fill="currentColor" fill-opacity="0.16"/><path d="M18.5 11.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg></span>Mis Colecciones</span></h1>
-      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 01-ene-2027 15:00</span></div>
+      <div class="sub">Catalogación y seguimiento · <span id="app-version" title="Versión de la app: fecha y hora en que se preparó este archivo" style="opacity:.75;">v. 01-ene-2027 22:00</span></div>
     </div>
     <div class="userbox">
       <button class="btn small" type="button" onclick="openModal('modal-manual')">Manual</button>
@@ -1244,7 +1244,7 @@ const MANUAL_COMPLETO = [
   ['p','Las piezas que tienes se ven en color y las que faltan como huecos vacíos.'],
  ]},
  { id:'album', t:'12. El álbum de cromos en detalle', b:[
-  ['ul',['<b>Pasar página</b>: flechas de la pantalla, teclas ← → o deslizar con el dedo. Se ven dos páginas a la vez (izquierda y derecha); la portada y la trasera van solas.','<b>Buscar y saltar…</b> y el <b>desplegable de páginas</b> te llevan directamente a un equipo, serie o número.','<b>Ocultar huecos</b> muestra solo lo que tienes.','<b>Orden</b>: dentro de cada página los cromos van por número y cada <b>BIS</b> aparece justo detrás de su número (5, 5BIS; 18A, 18B, 18BIS, 18BIS2).','<b>Reparto equilibrado</b>: cada equipo o serie se reparte en partes iguales entre sus páginas, para no dejar páginas casi vacías.','Las opciones están en Ajustes: <b>Cromos por página</b> (vacío = automático), <b>Una página nueva por…</b> (el campo que agrupa: Equipo, Serie…) y <b>Estilo de las páginas</b> (Álbum de cromos pegados o Carpeta de fundas para cartas).']],
+  ['ul',['<b>Pasar página</b>: flechas de la pantalla, teclas ← → o deslizar con el dedo. Se ven dos páginas a la vez (izquierda y derecha); la portada y la trasera van solas.','<b>Buscar y saltar…</b> y el <b>desplegable de páginas</b> te llevan directamente a un equipo, serie o número.','<b>Ocultar huecos</b> muestra solo lo que tienes.','<b>Orden</b>: dentro de cada página los cromos van por número y cada <b>BIS</b> aparece justo detrás de su número (5, 5BIS; 18A, 18B, 18BIS, 18BIS2).','<b>Series con letra</b>: si en el mismo álbum hay cromos numerados (1, 2, 3…) y una serie con letra (S1, S2…), cada serie empieza en una <b>página nueva</b> y se ordena por número; por ejemplo S1 a S9 en una página y S10 a S18 en la siguiente.','<b>Reparto equilibrado</b>: cada equipo o serie se reparte en partes iguales entre sus páginas, para no dejar páginas casi vacías.','Las opciones están en Ajustes: <b>Cromos por página</b> (vacío = automático), <b>Una página nueva por…</b> (el campo que agrupa: Equipo, Serie…) y <b>Estilo de las páginas</b> (Álbum de cromos pegados o Carpeta de fundas para cartas).']],
   ['p','<b>Álbum con páginas fotografiadas</b>: cada página es la foto real de la lámina y los cromos se colocan sobre sus huecos. Los cromos que no caben en ninguna lámina (extras o promociones) aparecen en la última hoja, <b>Complementos de la colección</b>, tras la trasera.'],
  ]},
  { id:'ficha', t:'13. Ficha y fotos de la colección', b:[
@@ -3609,10 +3609,17 @@ function paginasAlbum(tipo, meta, huecos){
     const clave = i => { const m = String(i.codigo || '').match(/(\d+)\s*([A-Za-z]*)\s*(\d*)\s*$/); if (!m) return null; const suf = m[2].toUpperCase(); const r = suf === '' ? 0 : suf === 'BIS' ? 50 : suf.length === 1 ? suf.charCodeAt(0) - 64 : 60; return [+m[1], r, +m[3] || 0]; };
     const ordenar = arr => { if (!arr.some(i => /\d\s*(BIS|[A-Za-z])\s*\d*\s*$/i.test(String(i.codigo || '')))) return arr; const ks = arr.map(i => clave(i)); if (ks.some(k => !k)) return arr; return arr.map((i, n) => [i, ks[n], n]).sort((a, b) => a[1][0] - b[1][0] || a[1][1] - b[1][1] || a[1][2] - b[1][2] || a[2] - b[2]).map(x => x[0]); };
     if (kG) { const m = new Map(); items.forEach(i => { const v = campoVal(i, kG) || 'Otros'; if (!m.has(v)) { m.set(v, []); grupos.push(v); } m.get(v).push(i); }); grupos.forEach(v => chunk(v, ordenar(m.get(v)))); }
-    else chunk('', ordenar(items));
+    else {
+      // Series con prefijo de letras en el código (S1…S18, A1…): cada serie empieza en página nueva y va en orden numérico
+      const pref = i => { const m = String(i.codigo || '').match(/^\s*([A-Za-z]+)\s*[-_.]?\s*\d/); return m ? m[1].toUpperCase() : ''; };
+      const ord = ordenar(items), series = new Map();
+      ord.forEach(i => { const p = pref(i); if (!series.has(p)) series.set(p, []); series.get(p).push(i); });
+      if (series.size < 2) chunk('', ord);
+      else series.forEach((arr, p) => chunk('', p ? arr.slice().sort((a, b) => (clave(a) || [0, 0, 0])[0] - (clave(b) || [0, 0, 0])[0] || (clave(a) || [0, 0, 0])[1] - (clave(b) || [0, 0, 0])[1]) : arr));
+    }
     function chunk(titulo, arr){
       // Reparto equilibrado: mismas cartas por página, sin dejar una página con 1 o 2 cromos
-      const nPag = Math.max(1, Math.ceil(arr.length / PP)), TAM = titulo ? Math.ceil(arr.length / nPag) : PP;
+      const nPag = Math.max(1, Math.ceil(arr.length / PP)), TAM = Math.ceil(arr.length / nPag);
       for (let k = 0; k < arr.length; k += TAM) {
         const sl = arr.slice(k, k + TAM);
         const t = titulo || `Cromos ${sl[0].codigo || (k + 1)} – ${sl[sl.length - 1].codigo || (k + sl.length)}`;
